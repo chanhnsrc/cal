@@ -11,7 +11,7 @@
 
 <style>
 :root {
-  --primary: #2563eb;
+  --primary: #64748b;
   --bg: #f3f5f9;
 }
 
@@ -39,19 +39,7 @@ body {
   box-shadow: 0 3px 15px rgba(0,0,0,.04);
 }
 
-.header {
-  margin-bottom: 10px;
-}
-
-.header h4 {
-  font-size: 21px;
-  font-weight: 700;
-  margin: 0;
-}
-
-.header small {
-  color: #64748b;
-}
+/* Navigation */
 
 .nav-tabs {
   background: #f1f5f9;
@@ -67,12 +55,15 @@ body {
   padding: 8px;
   color: #64748b;
   font-weight: 600;
+  font-size: 14px;
 }
 
 .nav-tabs .nav-link.active {
-  background: var(--primary);
+  background: #64748b;
   color: white;
 }
+
+/* Section */
 
 .section-title {
   font-size: 13px;
@@ -84,6 +75,8 @@ body {
 .section {
   margin-bottom: 13px;
 }
+
+/* Person */
 
 .person-option {
   display: block;
@@ -98,14 +91,18 @@ body {
   height: 53px;
   border: 1px solid #e2e8f0;
   border-radius: 8px;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
+
   font-size: 11px;
   font-weight: 600;
   color: #475569;
+
+  transition: .15s;
 }
 
 .person-box .avatar {
@@ -114,34 +111,33 @@ body {
 }
 
 .person-option input:checked + .person-box {
-  border: 2px solid var(--primary);
-  background: #eff6ff;
-  color: var(--primary);
+  border: 2px solid #64748b;
+  background: #f1f5f9;
+  color: #334155;
 }
 
-.form-control {
-  border-color: #e2e8f0;
-  font-size: 14px;
-  border-radius: 8px;
-}
-
-.form-control:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(37,99,235,.1);
-}
+/* Date */
 
 .date-input {
   height: 42px;
+  width: 220px;
+  max-width: 100%;
+  text-align: left;
+  display: block;
 }
+
+/* Note */
 
 .note-input {
   resize: none;
   height: 78px;
 }
 
+/* Price */
+
 .price-display {
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
   border-radius: 9px;
   padding: 12px;
   margin-bottom: 9px;
@@ -157,11 +153,14 @@ body {
   border: none;
   outline: none;
   background: transparent;
+
   font-size: 28px;
   font-weight: 700;
-  color: var(--primary);
+  color: #475569;
   padding: 0;
 }
+
+/* Keypad */
 
 .keypad {
   display: grid;
@@ -174,32 +173,55 @@ body {
   border: 0;
   border-radius: 7px;
   background: #f1f5f9;
+
   font-size: 19px;
   font-weight: 600;
   color: #334155;
+
   touch-action: manipulation;
 }
 
 .key-btn:active {
-  background: #dbeafe;
+  background: #cbd5e1;
 }
 
+/* Inputs */
+
+.form-control {
+  border-color: #e2e8f0;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.form-control:focus {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 2px rgba(100,116,139,.1);
+}
+
+/* Submit */
+
 .submit-btn {
-  background: var(--primary);
+  background: #64748b;
   color: white;
   border: none;
+
   width: 100%;
   height: 46px;
   border-radius: 8px;
+
   font-weight: 700;
   font-size: 16px;
 }
 
-.submit-btn:active {
-  background: #1d4ed8;
+.submit-btn:hover {
+  background: #475569;
+  color: white;
 }
 
+/* Mobile */
+
 @media (max-width: 767px) {
+
   .app {
     margin: 8px auto;
     padding: 0 8px;
@@ -212,6 +234,10 @@ body {
   .key-btn {
     height: 46px;
   }
+
+  .price-display input {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
@@ -222,33 +248,30 @@ body {
 
   <div class="main-card">
 
-    <div class="header d-flex justify-content-between align-items-center">
-      <div>
-        <h4>Daily Records</h4>
-        <small>Management Dashboard</small>
-      </div>
-      <span class="badge text-bg-primary">ADD</span>
-    </div>
-
     <!-- Navigation -->
 
     <ul class="nav nav-tabs">
+
       <li class="nav-item flex-fill">
-        <button class="nav-link active w-100"
-          onclick="showPage('add',this)">
+        <button
+          class="nav-link active w-100"
+          onclick="showPage('add', this)">
           + Add
         </button>
       </li>
 
       <li class="nav-item flex-fill">
-        <button class="nav-link w-100"
-          onclick="showPage('list',this)">
+        <button
+          class="nav-link w-100"
+          onclick="showPage('list', this)">
           List
         </button>
       </li>
+
     </ul>
 
-    <!-- ADD -->
+
+    <!-- ADD PAGE -->
 
     <div id="addPage">
 
@@ -261,132 +284,186 @@ body {
           <!-- PERSON -->
 
           <div class="section">
+
             <div class="section-title">PERSON</div>
 
             <div class="row g-2">
 
               <div class="col-4">
                 <label class="person-option">
-                  <input type="radio" name="person"
-                    value="Person 1" checked>
+                  <input type="radio"
+                    name="person"
+                    value="Amy"
+                    checked>
+
                   <div class="person-box">
                     <span class="avatar">👤</span>
-                    Person 1
+                    Amy
                   </div>
                 </label>
               </div>
 
               <div class="col-4">
                 <label class="person-option">
-                  <input type="radio" name="person"
-                    value="Person 2">
+                  <input type="radio"
+                    name="person"
+                    value="Lynn">
+
                   <div class="person-box">
                     <span class="avatar">👤</span>
-                    Person 2
+                    Lynn
                   </div>
                 </label>
               </div>
 
               <div class="col-4">
                 <label class="person-option">
-                  <input type="radio" name="person"
-                    value="Person 3">
+                  <input type="radio"
+                    name="person"
+                    value="Cris">
+
                   <div class="person-box">
                     <span class="avatar">👤</span>
-                    Person 3
+                    Cris
                   </div>
                 </label>
               </div>
 
               <div class="col-4">
                 <label class="person-option">
-                  <input type="radio" name="person"
-                    value="Person 4">
+                  <input type="radio"
+                    name="person"
+                    value="Derek">
+
                   <div class="person-box">
                     <span class="avatar">👤</span>
-                    Person 4
+                    Derek
                   </div>
                 </label>
               </div>
 
               <div class="col-4">
                 <label class="person-option">
-                  <input type="radio" name="person"
-                    value="Person 5">
+                  <input type="radio"
+                    name="person"
+                    value="Danny">
+
                   <div class="person-box">
                     <span class="avatar">👤</span>
-                    Person 5
+                    Danny
                   </div>
                 </label>
               </div>
 
               <div class="col-4">
                 <label class="person-option">
-                  <input type="radio" name="person"
-                    value="Person 6">
+                  <input type="radio"
+                    name="person"
+                    value="Lisa">
+
                   <div class="person-box">
                     <span class="avatar">👤</span>
-                    Person 6
+                    Lisa
                   </div>
                 </label>
               </div>
 
             </div>
+
           </div>
+
 
           <!-- DATE -->
 
           <div class="section">
+
             <div class="section-title">DATE</div>
 
-            <input type="date"
+            <input
+              type="date"
               id="recordDate"
               class="form-control date-input"
               onclick="this.showPicker?.()">
+
           </div>
+
 
           <!-- NOTE -->
 
           <div class="section mb-0">
+
             <div class="section-title">NOTE</div>
 
             <textarea
               id="note"
               class="form-control note-input"
               placeholder="Enter your note..."></textarea>
+
           </div>
 
         </div>
+
 
         <!-- RIGHT COLUMN -->
 
         <div class="col-12 col-md-6">
 
+          <!-- PRICE -->
+
           <div class="section-title">PRICE (USD)</div>
 
           <div class="price-display">
+
             <small>Current Price</small>
-            <input type="text" id="price"
-              value="0.00" readonly>
+
+            <input
+              type="text"
+              id="price"
+              value="0"
+              readonly>
+
           </div>
+
+
+          <!-- KEYPAD -->
 
           <div class="keypad">
 
-            <button class="key-btn" onclick="pressKey('1')">1</button>
-            <button class="key-btn" onclick="pressKey('2')">2</button>
-            <button class="key-btn" onclick="pressKey('3')">3</button>
+            <button class="key-btn"
+              onclick="pressKey('1')">1</button>
 
-            <button class="key-btn" onclick="pressKey('4')">4</button>
-            <button class="key-btn" onclick="pressKey('5')">5</button>
-            <button class="key-btn" onclick="pressKey('6')">6</button>
+            <button class="key-btn"
+              onclick="pressKey('2')">2</button>
 
-            <button class="key-btn" onclick="pressKey('7')">7</button>
-            <button class="key-btn" onclick="pressKey('8')">8</button>
-            <button class="key-btn" onclick="pressKey('9')">9</button>
+            <button class="key-btn"
+              onclick="pressKey('3')">3</button>
 
-            <button class="key-btn" onclick="pressKey('.')">.</button>
-            <button class="key-btn" onclick="pressKey('0')">0</button>
-            <button class="key-btn" onclick="pressKey('back')">⌫</button>
+            <button class="key-btn"
+              onclick="pressKey('4')">4</button>
+
+            <button class="key-btn"
+              onclick="pressKey('5')">5</button>
+
+            <button class="key-btn"
+              onclick="pressKey('6')">6</button>
+
+            <button class="key-btn"
+              onclick="pressKey('7')">7</button>
+
+            <button class="key-btn"
+              onclick="pressKey('8')">8</button>
+
+            <button class="key-btn"
+              onclick="pressKey('9')">9</button>
+
+            <button class="key-btn"
+              onclick="clearPrice()">C</button>
+
+            <button class="key-btn"
+              onclick="pressKey('0')">0</button>
+
+            <button class="key-btn"
+              onclick="pressKey('back')">⌫</button>
 
           </div>
 
@@ -394,42 +471,58 @@ body {
 
       </div>
 
+
       <!-- SUBMIT -->
 
       <div class="mt-3">
-        <button class="submit-btn" onclick="submitRecord()">
+
+        <button
+          class="submit-btn"
+          onclick="submitRecord()">
+
           ✓ &nbsp; OK
+
         </button>
+
       </div>
 
     </div>
 
+
     <!-- LIST PAGE -->
 
     <div id="listPage" style="display:none">
-      <h5>Records List</h5>
+
+      <h5 class="fw-bold">Records List</h5>
+
       <p class="text-secondary small">
         List page will be added later.
       </p>
+
     </div>
 
   </div>
 
 </div>
 
+
 <script>
 
-// Default date: Today (local timezone)
+// =====================================
+// DEFAULT DATE - TODAY
+// =====================================
 
 const now = new Date();
 
 document.getElementById('recordDate').value =
   now.getFullYear() + '-' +
-  String(now.getMonth()+1).padStart(2,'0') + '-' +
-  String(now.getDate()).padStart(2,'0');
+  String(now.getMonth() + 1).padStart(2, '0') + '-' +
+  String(now.getDate()).padStart(2, '0');
 
 
-// Add / List navigation
+// =====================================
+// ADD / LIST NAVIGATION
+// =====================================
 
 function showPage(page, button) {
 
@@ -444,48 +537,68 @@ function showPage(page, button) {
   });
 
   button.classList.add('active');
+
 }
 
 
-// Price keypad
+// =====================================
+// PRICE KEYPAD
+// INTEGER ONLY
+// =====================================
 
 let priceValue = '';
 
 function pressKey(key) {
 
   if (key === 'back') {
+
     priceValue = priceValue.slice(0, -1);
-  }
 
-  else if (key === '.') {
-    if (!priceValue.includes('.')) {
-      priceValue = priceValue === ''
-        ? '0.'
-        : priceValue + '.';
+  } else {
+
+    if (priceValue.length >= 9) return;
+
+    // Prevent unnecessary leading zeros
+    if (priceValue === '0') {
+      priceValue = key;
+    } else {
+      priceValue += key;
     }
+
   }
 
-  else {
+  updatePrice();
 
-    const decimal = priceValue.split('.')[1];
-
-    if (decimal && decimal.length >= 2) return;
-    if (priceValue.replace('.', '').length >= 9) return;
-
-    priceValue += key;
-  }
-
-  document.getElementById('price').value =
-    priceValue === ''
-      ? '0.00'
-      : Number(priceValue).toLocaleString('en-US', {
-          minimumFractionDigits: 0,
-          maximumFractionDigits: 2
-        });
 }
 
 
-// Submit
+// Clear price
+
+function clearPrice() {
+
+  priceValue = '';
+
+  updatePrice();
+
+}
+
+
+// Update display with thousand separators
+
+function updatePrice() {
+
+  const display = priceValue === ''
+    ? '0'
+    : Number(priceValue).toLocaleString('en-US');
+
+  document.getElementById('price').value = display;
+
+}
+
+
+// =====================================
+// SUBMIT
+// =====================================
 
 function submitRecord() {
 
