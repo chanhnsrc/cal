@@ -188,14 +188,15 @@ body {
 }
 
 .key-btn {
-  height: 57px;
+  height: 50px;
+  width: 100%;
   border: none;
   border-radius: 9px;
   background: #f1f5f9;
 
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 600;
-  color: var(--text);
+  color: #334155;
 
   touch-action: manipulation;
   transition: background .15s;
@@ -205,16 +206,16 @@ body {
   background: #dbeafe;
 }
 
+/* Empty button */
 .key-btn.empty {
-  background: transparent;
+  background: #f1f5f9;
   pointer-events: none;
 }
 
+/* Backspace */
 .key-btn.delete {
-  grid-column: span 2;
-  background: #e2e8f0;
-  color: #334155;
-  font-size: 23px;
+  background: #f1f5f9;
+  font-size: 24px;
 }
 
 .key-btn.delete:active {
@@ -497,48 +498,28 @@ body {
 
           <div class="keypad">
 
-            <button class="key-btn"
-              onclick="pressKey('1')">1</button>
-
-            <button class="key-btn"
-              onclick="pressKey('2')">2</button>
-
-            <button class="key-btn"
-              onclick="pressKey('3')">3</button>
-
-            <button class="key-btn"
-              onclick="pressKey('4')">4</button>
-
-            <button class="key-btn"
-              onclick="pressKey('5')">5</button>
-
-            <button class="key-btn"
-              onclick="pressKey('6')">6</button>
-
-            <button class="key-btn"
-              onclick="pressKey('7')">7</button>
-
-            <button class="key-btn"
-              onclick="pressKey('8')">8</button>
-
-            <button class="key-btn"
-              onclick="pressKey('9')">9</button>
-
-            <!-- EMPTY BUTTON -->
-
-            <button class="key-btn empty"
-              type="button" disabled></button>
-
-            <button class="key-btn"
-              onclick="pressKey('0')">0</button>
-
-            <!-- LARGE DELETE BUTTON -->
-
-            <button class="key-btn delete"
-              onclick="pressKey('back')">
-              ⌫ &nbsp; Delete
+            <button class="key-btn" onclick="pressKey('1')">1</button>
+            <button class="key-btn" onclick="pressKey('2')">2</button>
+            <button class="key-btn" onclick="pressKey('3')">3</button>
+          
+            <button class="key-btn" onclick="pressKey('4')">4</button>
+            <button class="key-btn" onclick="pressKey('5')">5</button>
+            <button class="key-btn" onclick="pressKey('6')">6</button>
+          
+            <button class="key-btn" onclick="pressKey('7')">7</button>
+            <button class="key-btn" onclick="pressKey('8')">8</button>
+            <button class="key-btn" onclick="pressKey('9')">9</button>
+          
+            <!-- Empty -->
+            <button class="key-btn empty" type="button" disabled></button>
+          
+            <button class="key-btn" onclick="pressKey('0')">0</button>
+          
+            <!-- Backspace -->
+            <button class="key-btn delete" onclick="pressKey('back')">
+              ⌫
             </button>
-
+          
           </div>
 
         </div>
