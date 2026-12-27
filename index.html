@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +13,7 @@
   rel="stylesheet">
 
 <style>
+
 :root {
   --primary: #2563eb;
   --primary-hover: #1d4ed8;
@@ -32,7 +34,9 @@ body {
   margin: 0;
 }
 
-/* Main container */
+/* =================================
+   MAIN
+================================= */
 
 .app {
   max-width: 1050px;
@@ -47,7 +51,9 @@ body {
   box-shadow: 0 3px 15px rgba(0,0,0,.04);
 }
 
-/* Navigation */
+/* =================================
+   NAVIGATION
+================================= */
 
 .nav-tabs {
   background: #f1f5f9;
@@ -73,7 +79,9 @@ body {
   box-shadow: 0 1px 3px rgba(0,0,0,.08);
 }
 
-/* Sections */
+/* =================================
+   SECTIONS
+================================= */
 
 .section-title {
   font-size: 13px;
@@ -87,7 +95,9 @@ body {
   margin-bottom: 21px;
 }
 
-/* Person */
+/* =================================
+   PERSON RADIO
+================================= */
 
 .person-option {
   display: block;
@@ -127,7 +137,9 @@ body {
   color: var(--primary);
 }
 
-/* Date */
+/* =================================
+   DATE
+================================= */
 
 .date-input {
   width: 100%;
@@ -144,7 +156,9 @@ body {
   text-align: center;
 }
 
-/* Note */
+/* =================================
+   NOTE
+================================= */
 
 .note-input {
   resize: none;
@@ -152,7 +166,9 @@ body {
   font-size: 14px;
 }
 
-/* Price */
+/* =================================
+   PRICE
+================================= */
 
 .price-display {
   background: #eff6ff;
@@ -179,7 +195,9 @@ body {
   padding: 0;
 }
 
-/* Keypad */
+/* =================================
+   KEYPAD
+================================= */
 
 .keypad {
   display: grid;
@@ -196,23 +214,20 @@ body {
 
   font-size: 19px;
   font-weight: 600;
-  color: #334155;
+  color: var(--text);
 
   touch-action: manipulation;
-  transition: background .15s;
 }
 
 .key-btn:active {
   background: #dbeafe;
 }
 
-/* Empty button */
 .key-btn.empty {
   background: #f1f5f9;
   pointer-events: none;
 }
 
-/* Backspace */
 .key-btn.delete {
   background: #f1f5f9;
   font-size: 24px;
@@ -222,7 +237,9 @@ body {
   background: #cbd5e1;
 }
 
-/* Inputs */
+/* =================================
+   FORM INPUT
+================================= */
 
 .form-control {
   border-color: var(--border);
@@ -234,7 +251,9 @@ body {
   box-shadow: 0 0 0 2px rgba(37,99,235,.1);
 }
 
-/* Submit */
+/* =================================
+   SUBMIT
+================================= */
 
 .submit-btn {
   background: var(--primary);
@@ -247,7 +266,6 @@ body {
 
   font-weight: 700;
   font-size: 16px;
-  transition: .15s;
 }
 
 .submit-btn:hover {
@@ -255,7 +273,75 @@ body {
   color: white;
 }
 
-/* Tablet */
+/* =================================
+   LIST PAGE
+================================= */
+
+#listPage {
+  width: 100%;
+}
+
+/* Person heading */
+
+.list-person {
+  margin-bottom: 20px;
+}
+
+.list-person-header {
+  background: #d0d0d0;
+  color: #111;
+  min-height: 78px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 15px;
+  font-size: 27px;
+  font-weight: 700;
+
+  border-radius: 2px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.08);
+}
+
+/* Record row */
+
+.list-record {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  margin-left: 24px;
+}
+
+.list-cell {
+  min-height: 53px;
+  display: flex;
+  align-items: center;
+
+  padding: 10px;
+  background: #f0f0f0;
+
+  border: 1px solid #999;
+  color: #111;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.list-cell + .list-cell {
+  border-left: 0;
+}
+
+/* Empty list */
+
+.empty-list {
+  text-align: center;
+  padding: 40px 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =================================
+   TABLET
+================================= */
 
 @media (min-width: 768px) {
 
@@ -278,7 +364,9 @@ body {
 
 }
 
-/* Mobile */
+/* =================================
+   MOBILE
+================================= */
 
 @media (max-width: 767px) {
 
@@ -307,7 +395,37 @@ body {
     font-size: 28px;
   }
 
+  .list-person-header {
+    min-height: 60px;
+    font-size: 22px;
+  }
+
+  .list-record {
+    margin-left: 12px;
+    grid-template-columns: 40% 60%;
+  }
+
+  .list-cell {
+    min-height: 46px;
+    padding: 8px;
+    font-size: 12px;
+  }
+
 }
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+  .list-cell {
+    font-size: 11px;
+    padding: 7px 5px;
+  }
+
+}
+
 </style>
 </head>
 
@@ -325,7 +443,9 @@ body {
         <button
           class="nav-link active w-100"
           onclick="showPage('add', this)">
+
           + Add
+
         </button>
       </li>
 
@@ -333,14 +453,18 @@ body {
         <button
           class="nav-link w-100"
           onclick="showPage('list', this)">
+
           List
+
         </button>
       </li>
 
     </ul>
 
 
-    <!-- ADD PAGE -->
+    <!-- =================================
+         ADD PAGE
+    ================================== -->
 
     <div id="addPage">
 
@@ -498,28 +622,43 @@ body {
 
           <div class="keypad">
 
-            <button class="key-btn" onclick="pressKey('1')">1</button>
-            <button class="key-btn" onclick="pressKey('2')">2</button>
-            <button class="key-btn" onclick="pressKey('3')">3</button>
-          
-            <button class="key-btn" onclick="pressKey('4')">4</button>
-            <button class="key-btn" onclick="pressKey('5')">5</button>
-            <button class="key-btn" onclick="pressKey('6')">6</button>
-          
-            <button class="key-btn" onclick="pressKey('7')">7</button>
-            <button class="key-btn" onclick="pressKey('8')">8</button>
-            <button class="key-btn" onclick="pressKey('9')">9</button>
-          
-            <!-- Empty -->
-            <button class="key-btn empty" type="button" disabled></button>
-          
-            <button class="key-btn" onclick="pressKey('0')">0</button>
-          
-            <!-- Backspace -->
-            <button class="key-btn delete" onclick="pressKey('back')">
-              ⌫
-            </button>
-          
+            <button class="key-btn"
+              onclick="pressKey('1')">1</button>
+
+            <button class="key-btn"
+              onclick="pressKey('2')">2</button>
+
+            <button class="key-btn"
+              onclick="pressKey('3')">3</button>
+
+            <button class="key-btn"
+              onclick="pressKey('4')">4</button>
+
+            <button class="key-btn"
+              onclick="pressKey('5')">5</button>
+
+            <button class="key-btn"
+              onclick="pressKey('6')">6</button>
+
+            <button class="key-btn"
+              onclick="pressKey('7')">7</button>
+
+            <button class="key-btn"
+              onclick="pressKey('8')">8</button>
+
+            <button class="key-btn"
+              onclick="pressKey('9')">9</button>
+
+            <button class="key-btn empty"
+              type="button"
+              disabled></button>
+
+            <button class="key-btn"
+              onclick="pressKey('0')">0</button>
+
+            <button class="key-btn delete"
+              onclick="pressKey('back')">⌫</button>
+
           </div>
 
         </div>
@@ -544,15 +683,13 @@ body {
     </div>
 
 
-    <!-- LIST PAGE -->
+    <!-- =================================
+         LIST PAGE
+    ================================== -->
 
     <div id="listPage" style="display:none">
 
-      <h5 class="fw-bold">Records List</h5>
-
-      <p class="text-secondary small">
-        List page will be added later.
-      </p>
+      <div id="listContainer"></div>
 
     </div>
 
@@ -563,9 +700,131 @@ body {
 
 <script>
 
-// =====================================
-// DEFAULT DATE
-// =====================================
+/* =====================================
+   PERSON DATA
+===================================== */
+
+const people = [
+  'Amy',
+  'Lynn',
+  'Cris',
+  'Derek',
+  'Danny',
+  'Lisa'
+];
+
+
+/* =====================================
+   DEMO LIST DATA
+
+   Replace this sample data with
+   database data when backend is ready.
+===================================== */
+
+const listData = [
+
+  {
+    person: 'Amy',
+    records: [
+      {
+        price: 50,
+        date: 'Dec 26 2026',
+        time: '15:30'
+      },
+      {
+        price: 47,
+        date: 'Dec 26 2026',
+        time: '17:30'
+      }
+    ]
+  },
+
+  {
+    person: 'Lynn',
+    records: [
+      {
+        price: 50,
+        date: 'Dec 26 2026',
+        time: '15:30'
+      },
+      {
+        price: 47,
+        date: 'Dec 26 2026',
+        time: '17:30'
+      }
+    ]
+  },
+
+  {
+    person: 'Cris',
+    records: [
+      {
+        price: 50,
+        date: 'Dec 26 2026',
+        time: '15:30'
+      },
+      {
+        price: 47,
+        date: 'Dec 26 2026',
+        time: '17:30'
+      }
+    ]
+  },
+
+  {
+    person: 'Derek',
+    records: [
+      {
+        price: 50,
+        date: 'Dec 26 2026',
+        time: '15:30'
+      },
+      {
+        price: 47,
+        date: 'Dec 26 2026',
+        time: '17:30'
+      }
+    ]
+  },
+
+  {
+    person: 'Danny',
+    records: [
+      {
+        price: 50,
+        date: 'Dec 26 2026',
+        time: '15:30'
+      },
+      {
+        price: 47,
+        date: 'Dec 26 2026',
+        time: '17:30'
+      }
+    ]
+  },
+
+  {
+    person: 'Lisa',
+    records: [
+      {
+        price: 50,
+        date: 'Dec 26 2026',
+        time: '15:30'
+      },
+      {
+        price: 47,
+        date: 'Dec 26 2026',
+        time: '17:30'
+      }
+    ]
+  }
+
+];
+
+
+/* =====================================
+   DEFAULT DATE
+===================================== */
 
 const now = new Date();
 
@@ -575,9 +834,9 @@ document.getElementById('recordDate').value =
   String(now.getDate()).padStart(2, '0');
 
 
-// =====================================
-// ADD / LIST NAVIGATION
-// =====================================
+/* =====================================
+   ADD / LIST NAVIGATION
+===================================== */
 
 function showPage(page, button) {
 
@@ -593,13 +852,16 @@ function showPage(page, button) {
 
   button.classList.add('active');
 
+  if (page === 'list') {
+    renderList();
+  }
+
 }
 
 
-// =====================================
-// PRICE KEYPAD
-// INTEGER ONLY
-// =====================================
+/* =====================================
+   PRICE KEYPAD
+===================================== */
 
 let priceValue = '';
 
@@ -626,9 +888,9 @@ function pressKey(key) {
 }
 
 
-// =====================================
-// UPDATE PRICE
-// =====================================
+/* =====================================
+   UPDATE PRICE
+===================================== */
 
 function updatePrice() {
 
@@ -640,9 +902,75 @@ function updatePrice() {
 }
 
 
-// =====================================
-// SUBMIT
-// =====================================
+/* =====================================
+   RENDER LIST
+===================================== */
+
+function renderList() {
+
+  const container = document.getElementById('listContainer');
+
+  container.innerHTML = '';
+
+  listData.forEach(person => {
+
+    const personSection = document.createElement('div');
+
+    personSection.className = 'list-person';
+
+    const header = document.createElement('div');
+
+    header.className = 'list-person-header';
+    header.textContent = person.person;
+
+    personSection.appendChild(header);
+
+    person.records.forEach(record => {
+
+      const row = document.createElement('div');
+
+      row.className = 'list-record';
+
+      const priceCell = document.createElement('div');
+
+      priceCell.className = 'list-cell';
+      priceCell.textContent =
+        '$' + Number(record.price).toLocaleString('en-US');
+
+      const dateCell = document.createElement('div');
+
+      dateCell.className = 'list-cell';
+      dateCell.textContent =
+        record.time + ' ' + record.date;
+
+      row.appendChild(priceCell);
+      row.appendChild(dateCell);
+
+      personSection.appendChild(row);
+
+    });
+
+    if (person.records.length === 0) {
+
+      const empty = document.createElement('div');
+
+      empty.className = 'empty-list';
+      empty.textContent = 'No records available';
+
+      personSection.appendChild(empty);
+
+    }
+
+    container.appendChild(personSection);
+
+  });
+
+}
+
+
+/* =====================================
+   SUBMIT
+===================================== */
 
 function submitRecord() {
 
