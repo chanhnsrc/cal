@@ -1,26 +1,24 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>Daily Records</title>
 
-<link
-  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-  rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
-
 :root {
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --bg: #f3f5f9;
-  --border: #e2e8f0;
-  --text: #334155;
-  --muted: #64748b;
+  --primary: #285A9F;
+  --primary-dark: #1E426F;
+  --primary-light: #EAF2FF;
+  --background: #F4F6FA;
+  --surface: #FFFFFF;
+  --soft: #F8FAFC;
+  --border: #E2E8F0;
+  --text: #263449;
+  --muted: #718096;
 }
 
 * {
@@ -28,15 +26,11 @@
 }
 
 body {
-  background: var(--bg);
-  font-family: Arial, sans-serif;
-  color: #1e293b;
   margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
 }
-
-/* =================================
-   MAIN
-================================= */
 
 .app {
   max-width: 1050px;
@@ -45,59 +39,55 @@ body {
 }
 
 .main-card {
-  background: #fff;
-  border-radius: 14px;
+  background: var(--surface);
+  border-radius: 16px;
   padding: 20px 22px;
-  box-shadow: 0 3px 15px rgba(0,0,0,.04);
+  box-shadow: 0 4px 20px rgba(30, 50, 80, .05);
 }
 
-/* =================================
-   NAVIGATION
-================================= */
+/* NAVIGATION */
 
 .nav-tabs {
-  background: #f1f5f9;
-  padding: 4px;
+  display: flex;
+  background: #F1F4F8;
   border: none;
-  border-radius: 9px;
+  padding: 4px;
+  border-radius: 10px;
   margin-bottom: 24px;
 }
 
 .nav-tabs .nav-link {
+  width: 100%;
   border: none;
   border-radius: 7px;
   padding: 10px;
   color: var(--muted);
+  background: transparent;
   font-weight: 600;
   font-size: 14px;
-  background: transparent;
 }
 
 .nav-tabs .nav-link.active {
   background: whitesmoke;
-  color: #475569;
-  box-shadow: 0 1px 3px rgba(0,0,0,.08);
+  color: var(--primary-dark);
+  box-shadow: 0 2px 5px rgba(0,0,0,.06);
 }
 
-/* =================================
-   SECTIONS
-================================= */
+/* SECTION */
+
+.section {
+  margin-bottom: 22px;
+}
 
 .section-title {
   font-size: 13px;
   font-weight: 700;
-  margin-bottom: 10px;
   color: var(--text);
-  letter-spacing: .3px;
+  letter-spacing: .5px;
+  margin-bottom: 10px;
 }
 
-.section {
-  margin-bottom: 21px;
-}
-
-/* =================================
-   PERSON RADIO
-================================= */
+/* PERSON */
 
 .person-option {
   display: block;
@@ -109,9 +99,10 @@ body {
 }
 
 .person-box {
-  height: 57px;
+  height: 58px;
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 10px;
+  background: var(--soft);
 
   display: flex;
   flex-direction: column;
@@ -121,34 +112,32 @@ body {
 
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
-
+  color: #526176;
   transition: .15s;
 }
 
 .person-box .avatar {
-  font-size: 19px;
-  line-height: 21px;
+  font-size: 18px;
+  line-height: 20px;
 }
 
 .person-option input:checked + .person-box {
   border: 2px solid var(--primary);
-  background: #eff6ff;
+  background: var(--primary-light);
   color: var(--primary);
 }
 
-/* =================================
-   DATE
-================================= */
+/* DATE */
 
 .date-input {
-  width: 100%;
   height: 46px;
+  width: 100%;
   text-align: center;
   text-align-last: center;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text);
+  background-color: var(--soft);
   cursor: pointer;
 }
 
@@ -156,30 +145,27 @@ body {
   text-align: center;
 }
 
-/* =================================
-   NOTE
-================================= */
+/* NOTE */
 
 .note-input {
-  resize: none;
   height: 85px;
+  resize: none;
+  background: var(--soft);
   font-size: 14px;
 }
 
-/* =================================
-   PRICE
-================================= */
+/* PRICE */
 
 .price-display {
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  border-radius: 10px;
+  background: var(--primary-light);
+  border: 1px solid #D9E7FC;
+  border-radius: 12px;
   padding: 15px;
   margin-bottom: 12px;
 }
 
 .price-display small {
-  color: var(--muted);
+  color: #6682A8;
   font-size: 12px;
 }
 
@@ -188,16 +174,13 @@ body {
   border: none;
   outline: none;
   background: transparent;
-
+  color: var(--primary-dark);
   font-size: 32px;
   font-weight: 700;
-  color: var(--primary);
   padding: 0;
 }
 
-/* =================================
-   KEYPAD
-================================= */
+/* KEYPAD */
 
 .keypad {
   display: grid;
@@ -206,40 +189,34 @@ body {
 }
 
 .key-btn {
-  height: 50px;
   width: 100%;
-  border: none;
+  height: 50px;
+  border: 1px solid #EDF1F6;
   border-radius: 9px;
-  background: #f1f5f9;
-
+  background: #F1F5F9;
+  color: var(--text);
   font-size: 19px;
   font-weight: 600;
-  color: var(--text);
-
   touch-action: manipulation;
+  transition: .15s;
 }
 
 .key-btn:active {
-  background: #dbeafe;
+  background: #DCE9FA;
 }
 
 .key-btn.empty {
-  background: #f1f5f9;
+  background: #F1F5F9;
   pointer-events: none;
 }
 
 .key-btn.delete {
-  background: #f1f5f9;
+  background: #E8EDF5;
+  color: var(--primary-dark);
   font-size: 24px;
 }
 
-.key-btn.delete:active {
-  background: #cbd5e1;
-}
-
-/* =================================
-   FORM INPUT
-================================= */
+/* FORM */
 
 .form-control {
   border-color: var(--border);
@@ -247,108 +224,31 @@ body {
 }
 
 .form-control:focus {
-  border-color: #93c5fd;
-  box-shadow: 0 0 0 2px rgba(37,99,235,.1);
+  border-color: #91B3E2;
+  box-shadow: 0 0 0 3px rgba(40,90,159,.09);
 }
 
-/* =================================
-   SUBMIT
-================================= */
+/* SUBMIT */
 
 .submit-btn {
-  background: var(--primary);
-  color: white;
-  border: none;
-
   width: 100%;
   height: 49px;
-  border-radius: 9px;
-
-  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
   font-size: 16px;
+  font-weight: 700;
+  transition: .15s;
 }
 
 .submit-btn:hover {
-  background: var(--primary-hover);
-  color: white;
+  background: var(--primary-dark);
 }
 
-/* =================================
-   LIST PAGE
-================================= */
-
-#listPage {
-  width: 100%;
-}
-
-/* Person heading */
-
-.list-person {
-  margin-bottom: 20px;
-}
-
-.list-person-header {
-  background: #d0d0d0;
-  color: #111;
-  min-height: 78px;
-
-  display: flex;
-  align-items: center;
-
-  padding: 15px;
-  font-size: 27px;
-  font-weight: 700;
-
-  border-radius: 2px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.08);
-}
-
-/* Record row */
-
-.list-record {
-  display: grid;
-  grid-template-columns: 42% 58%;
-  margin-left: 24px;
-}
-
-.list-cell {
-  min-height: 53px;
-  display: flex;
-  align-items: center;
-
-  padding: 10px;
-  background: #f0f0f0;
-
-  border: 1px solid #999;
-  color: #111;
-
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.list-cell + .list-cell {
-  border-left: 0;
-}
-
-/* Empty list */
-
-.empty-list {
-  text-align: center;
-  padding: 40px 10px;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* =================================
-   TABLET
-================================= */
+/* TABLET */
 
 @media (min-width: 768px) {
-
-  .app {
-    margin-top: 14px;
-  }
-
   .main-card {
     padding: 22px 24px;
   }
@@ -358,18 +258,117 @@ body {
   }
 
   .right-column {
-    border-left: 1px solid #eef0f4;
+    border-left: 1px solid #EDF1F6;
     padding-left: 28px;
   }
-
 }
 
-/* =================================
-   MOBILE
-================================= */
+/* LIST */
+
+.list-person {
+  margin-bottom: 22px;
+}
+
+.list-person-header {
+  background: #E8EDF5;
+  border: 1px solid #DFE6F0;
+  border-radius: 11px;
+  padding: 13px 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.person-heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.person-icon {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+}
+
+.record-count {
+  background: white;
+  color: var(--primary);
+  border: 1px solid #DCE5F2;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.list-records {
+  padding: 8px 0 0 18px;
+  display: grid;
+  gap: 7px;
+}
+
+.list-record {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  transition: .15s;
+}
+
+.record-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.record-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.record-time {
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.empty-list {
+  margin: 8px 0 0 18px;
+  padding: 15px;
+  background: var(--soft);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* MOBILE */
 
 @media (max-width: 767px) {
-
   .app {
     margin: 8px auto;
     padding: 0 8px;
@@ -395,314 +394,260 @@ body {
     font-size: 28px;
   }
 
-  .list-person-header {
-    min-height: 60px;
-    font-size: 22px;
-  }
-
   .list-record {
-    margin-left: 12px;
-    grid-template-columns: 40% 60%;
+    padding: 10px;
   }
 
-  .list-cell {
-    min-height: 46px;
-    padding: 8px;
-    font-size: 12px;
+  .record-price {
+    font-size: 17px;
   }
 
+  .record-date {
+    font-size: 11px;
+  }
+
+  .list-records {
+    padding-left: 10px;
+  }
 }
-
-/* =================================
-   SMALL MOBILE
-================================= */
 
 @media (max-width: 380px) {
-
-  .list-cell {
-    font-size: 11px;
-    padding: 7px 5px;
+  .record-date {
+    gap: 4px;
+    flex-wrap: wrap;
   }
-
 }
-
 </style>
 </head>
 
 <body>
 
 <div class="app">
+<div class="main-card">
 
-  <div class="main-card">
+<!-- NAVIGATION -->
 
-    <!-- NAVIGATION -->
+<ul class="nav nav-tabs">
 
-    <ul class="nav nav-tabs">
+  <li class="nav-item flex-fill">
+    <button class="nav-link active"
+      onclick="showPage('add',this)">
+      + Add
+    </button>
+  </li>
 
-      <li class="nav-item flex-fill">
-        <button
-          class="nav-link active w-100"
-          onclick="showPage('add', this)">
+  <li class="nav-item flex-fill">
+    <button class="nav-link"
+      onclick="showPage('list',this)">
+      List
+    </button>
+  </li>
 
-          + Add
-
-        </button>
-      </li>
-
-      <li class="nav-item flex-fill">
-        <button
-          class="nav-link w-100"
-          onclick="showPage('list', this)">
-
-          List
-
-        </button>
-      </li>
-
-    </ul>
+</ul>
 
 
-    <!-- =================================
-         ADD PAGE
-    ================================== -->
+<!-- =================================
+     ADD PAGE
+================================= -->
 
-    <div id="addPage">
+<div id="addPage">
 
-      <div class="row g-3 content-row">
+  <div class="row g-3 content-row">
 
-        <!-- LEFT COLUMN -->
+    <!-- LEFT -->
 
-        <div class="col-12 col-md-6">
+    <div class="col-12 col-md-6">
 
-          <!-- PERSON -->
+      <div class="section">
 
-          <div class="section">
+        <div class="section-title">PERSON</div>
 
-            <div class="section-title">PERSON</div>
+        <div class="row g-2">
 
-            <div class="row g-2">
-
-              <div class="col-4">
-                <label class="person-option">
-                  <input type="radio"
-                    name="person"
-                    value="Amy"
-                    checked>
-
-                  <div class="person-box">
-                    <span class="avatar">👤</span>
-                    Amy
-                  </div>
-                </label>
+          <div class="col-4">
+            <label class="person-option">
+              <input type="radio" name="person"
+                value="Amy" checked>
+              <div class="person-box">
+                <span class="avatar">👤</span>
+                Amy
               </div>
-
-              <div class="col-4">
-                <label class="person-option">
-                  <input type="radio"
-                    name="person"
-                    value="Lynn">
-
-                  <div class="person-box">
-                    <span class="avatar">👤</span>
-                    Lynn
-                  </div>
-                </label>
-              </div>
-
-              <div class="col-4">
-                <label class="person-option">
-                  <input type="radio"
-                    name="person"
-                    value="Cris">
-
-                  <div class="person-box">
-                    <span class="avatar">👤</span>
-                    Cris
-                  </div>
-                </label>
-              </div>
-
-              <div class="col-4">
-                <label class="person-option">
-                  <input type="radio"
-                    name="person"
-                    value="Derek">
-
-                  <div class="person-box">
-                    <span class="avatar">👤</span>
-                    Derek
-                  </div>
-                </label>
-              </div>
-
-              <div class="col-4">
-                <label class="person-option">
-                  <input type="radio"
-                    name="person"
-                    value="Danny">
-
-                  <div class="person-box">
-                    <span class="avatar">👤</span>
-                    Danny
-                  </div>
-                </label>
-              </div>
-
-              <div class="col-4">
-                <label class="person-option">
-                  <input type="radio"
-                    name="person"
-                    value="Lisa">
-
-                  <div class="person-box">
-                    <span class="avatar">👤</span>
-                    Lisa
-                  </div>
-                </label>
-              </div>
-
-            </div>
-
+            </label>
           </div>
 
-
-          <!-- DATE -->
-
-          <div class="section">
-
-            <div class="section-title">DATE</div>
-
-            <input
-              type="date"
-              id="recordDate"
-              class="form-control date-input"
-              onclick="this.showPicker?.()">
-
+          <div class="col-4">
+            <label class="person-option">
+              <input type="radio" name="person"
+                value="Lynn">
+              <div class="person-box">
+                <span class="avatar">👤</span>
+                Lynn
+              </div>
+            </label>
           </div>
 
+          <div class="col-4">
+            <label class="person-option">
+              <input type="radio" name="person"
+                value="Cris">
+              <div class="person-box">
+                <span class="avatar">👤</span>
+                Cris
+              </div>
+            </label>
+          </div>
 
-          <!-- NOTE -->
+          <div class="col-4">
+            <label class="person-option">
+              <input type="radio" name="person"
+                value="Derek">
+              <div class="person-box">
+                <span class="avatar">👤</span>
+                Derek
+              </div>
+            </label>
+          </div>
 
-          <div class="section mb-0">
+          <div class="col-4">
+            <label class="person-option">
+              <input type="radio" name="person"
+                value="Danny">
+              <div class="person-box">
+                <span class="avatar">👤</span>
+                Danny
+              </div>
+            </label>
+          </div>
 
-            <div class="section-title">NOTE</div>
-
-            <textarea
-              id="note"
-              class="form-control note-input"
-              placeholder="Enter your note..."></textarea>
-
+          <div class="col-4">
+            <label class="person-option">
+              <input type="radio" name="person"
+                value="Lisa">
+              <div class="person-box">
+                <span class="avatar">👤</span>
+                Lisa
+              </div>
+            </label>
           </div>
 
         </div>
+      </div>
 
 
-        <!-- RIGHT COLUMN -->
+      <!-- DATE -->
 
-        <div class="col-12 col-md-6 right-column">
+      <div class="section">
 
-          <!-- PRICE -->
+        <div class="section-title">DATE</div>
 
-          <div class="section-title">PRICE</div>
-
-          <div class="price-display">
-
-            <small>Current Price</small>
-
-            <input
-              type="text"
-              id="price"
-              value="0"
-              readonly>
-
-          </div>
-
-
-          <!-- KEYPAD -->
-
-          <div class="keypad">
-
-            <button class="key-btn"
-              onclick="pressKey('1')">1</button>
-
-            <button class="key-btn"
-              onclick="pressKey('2')">2</button>
-
-            <button class="key-btn"
-              onclick="pressKey('3')">3</button>
-
-            <button class="key-btn"
-              onclick="pressKey('4')">4</button>
-
-            <button class="key-btn"
-              onclick="pressKey('5')">5</button>
-
-            <button class="key-btn"
-              onclick="pressKey('6')">6</button>
-
-            <button class="key-btn"
-              onclick="pressKey('7')">7</button>
-
-            <button class="key-btn"
-              onclick="pressKey('8')">8</button>
-
-            <button class="key-btn"
-              onclick="pressKey('9')">9</button>
-
-            <button class="key-btn empty"
-              type="button"
-              disabled></button>
-
-            <button class="key-btn"
-              onclick="pressKey('0')">0</button>
-
-            <button class="key-btn delete"
-              onclick="pressKey('back')">⌫</button>
-
-          </div>
-
-        </div>
+        <input type="date"
+          id="recordDate"
+          class="form-control date-input"
+          onclick="this.showPicker?.()">
 
       </div>
 
 
-      <!-- SUBMIT -->
+      <!-- NOTE -->
 
-      <div class="mt-4">
+      <div class="section mb-0">
 
-        <button
-          class="submit-btn"
-          onclick="submitRecord()">
+        <div class="section-title">NOTE</div>
 
-          ✓ &nbsp; OK
-
-        </button>
+        <textarea id="note"
+          class="form-control note-input"
+          placeholder="Enter your note..."></textarea>
 
       </div>
 
     </div>
 
 
-    <!-- =================================
-         LIST PAGE
-    ================================== -->
+    <!-- RIGHT -->
 
-    <div id="listPage" style="display:none">
+    <div class="col-12 col-md-6 right-column">
 
-      <div id="listContainer"></div>
+      <div class="section-title">PRICE</div>
+
+      <div class="price-display">
+        <small>Current Price</small>
+        <input type="text" id="price"
+          value="0" readonly>
+      </div>
+
+      <div class="keypad">
+
+        <button class="key-btn"
+          onclick="pressKey('1')">1</button>
+
+        <button class="key-btn"
+          onclick="pressKey('2')">2</button>
+
+        <button class="key-btn"
+          onclick="pressKey('3')">3</button>
+
+        <button class="key-btn"
+          onclick="pressKey('4')">4</button>
+
+        <button class="key-btn"
+          onclick="pressKey('5')">5</button>
+
+        <button class="key-btn"
+          onclick="pressKey('6')">6</button>
+
+        <button class="key-btn"
+          onclick="pressKey('7')">7</button>
+
+        <button class="key-btn"
+          onclick="pressKey('8')">8</button>
+
+        <button class="key-btn"
+          onclick="pressKey('9')">9</button>
+
+        <button class="key-btn empty"
+          type="button" disabled></button>
+
+        <button class="key-btn"
+          onclick="pressKey('0')">0</button>
+
+        <button class="key-btn delete"
+          onclick="pressKey('back')">⌫</button>
+
+      </div>
 
     </div>
 
   </div>
 
+  <div class="mt-4">
+    <button class="submit-btn"
+      onclick="submitRecord()">
+      ✓ &nbsp; OK
+    </button>
+  </div>
+
+</div>
+
+
+<!-- =================================
+     LIST PAGE
+================================= -->
+
+<div id="listPage" style="display:none">
+
+  <div id="listContainer"></div>
+
+</div>
+
+</div>
 </div>
 
 
 <script>
 
-/* =====================================
-   PERSON DATA
-===================================== */
+/* =================================
+   PEOPLE
+================================= */
 
 const people = [
   'Amy',
@@ -714,129 +659,81 @@ const people = [
 ];
 
 
-/* =====================================
-   DEMO LIST DATA
+/* =================================
+   SAMPLE LIST DATA
 
-   Replace this sample data with
-   database data when backend is ready.
-===================================== */
+   Demo data only.
+   Replace with database later.
+================================= */
 
 const listData = [
 
   {
     person: 'Amy',
     records: [
-      {
-        price: 50,
-        date: 'Dec 26 2026',
-        time: '15:30'
-      },
-      {
-        price: 47,
-        date: 'Dec 26 2026',
-        time: '17:30'
-      }
+      { price: 50, date: 'Dec 26, 2026', time: '15:30' },
+      { price: 47, date: 'Dec 26, 2026', time: '17:30' }
     ]
   },
 
   {
     person: 'Lynn',
     records: [
-      {
-        price: 50,
-        date: 'Dec 26 2026',
-        time: '15:30'
-      },
-      {
-        price: 47,
-        date: 'Dec 26 2026',
-        time: '17:30'
-      }
+      { price: 50, date: 'Dec 26, 2026', time: '15:30' },
+      { price: 47, date: 'Dec 26, 2026', time: '17:30' }
     ]
   },
 
   {
     person: 'Cris',
     records: [
-      {
-        price: 50,
-        date: 'Dec 26 2026',
-        time: '15:30'
-      },
-      {
-        price: 47,
-        date: 'Dec 26 2026',
-        time: '17:30'
-      }
+      { price: 50, date: 'Dec 26, 2026', time: '15:30' },
+      { price: 47, date: 'Dec 26, 2026', time: '17:30' }
     ]
   },
 
   {
     person: 'Derek',
     records: [
-      {
-        price: 50,
-        date: 'Dec 26 2026',
-        time: '15:30'
-      },
-      {
-        price: 47,
-        date: 'Dec 26 2026',
-        time: '17:30'
-      }
+      { price: 50, date: 'Dec 26, 2026', time: '15:30' },
+      { price: 47, date: 'Dec 26, 2026', time: '17:30' }
     ]
   },
 
   {
     person: 'Danny',
     records: [
-      {
-        price: 50,
-        date: 'Dec 26 2026',
-        time: '15:30'
-      },
-      {
-        price: 47,
-        date: 'Dec 26 2026',
-        time: '17:30'
-      }
+      { price: 50, date: 'Dec 26, 2026', time: '15:30' },
+      { price: 47, date: 'Dec 26, 2026', time: '17:30' }
     ]
   },
 
   {
     person: 'Lisa',
     records: [
-      {
-        price: 50,
-        date: 'Dec 26 2026',
-        time: '15:30'
-      },
-      {
-        price: 47,
-        date: 'Dec 26 2026',
-        time: '17:30'
-      }
+      { price: 50, date: 'Dec 26, 2026', time: '15:30' },
+      { price: 47, date: 'Dec 26, 2026', time: '17:30' }
     ]
   }
 
 ];
 
 
-/* =====================================
+/* =================================
    DEFAULT DATE
-===================================== */
+================================= */
 
 const now = new Date();
 
 document.getElementById('recordDate').value =
   now.getFullYear() + '-' +
-  String(now.getMonth() + 1).padStart(2, '0') + '-' +
-  String(now.getDate()).padStart(2, '0');
+  String(now.getMonth()+1).padStart(2,'0') + '-' +
+  String(now.getDate()).padStart(2,'0');
 
 
-/* =====================================
-   ADD / LIST NAVIGATION
-===================================== */
+/* =================================
+   NAVIGATION
+================================= */
 
 function showPage(page, button) {
 
@@ -859,18 +756,16 @@ function showPage(page, button) {
 }
 
 
-/* =====================================
+/* =================================
    PRICE KEYPAD
-===================================== */
+================================= */
 
 let priceValue = '';
 
 function pressKey(key) {
 
   if (key === 'back') {
-
-    priceValue = priceValue.slice(0, -1);
-
+    priceValue = priceValue.slice(0,-1);
   } else {
 
     if (priceValue.length >= 9) return;
@@ -888,10 +783,6 @@ function pressKey(key) {
 }
 
 
-/* =====================================
-   UPDATE PRICE
-===================================== */
-
 function updatePrice() {
 
   document.getElementById('price').value =
@@ -902,75 +793,109 @@ function updatePrice() {
 }
 
 
-/* =====================================
+/* =================================
    RENDER LIST
-===================================== */
+================================= */
 
 function renderList() {
 
-  const container = document.getElementById('listContainer');
+  const container =
+    document.getElementById('listContainer');
 
   container.innerHTML = '';
 
   listData.forEach(person => {
 
-    const personSection = document.createElement('div');
+    const section = document.createElement('div');
+    section.className = 'list-person';
 
-    personSection.className = 'list-person';
+    // Person header
 
     const header = document.createElement('div');
-
     header.className = 'list-person-header';
-    header.textContent = person.person;
 
-    personSection.appendChild(header);
+    const heading = document.createElement('div');
+    heading.className = 'person-heading';
 
-    person.records.forEach(record => {
+    const icon = document.createElement('div');
+    icon.className = 'person-icon';
+    icon.textContent = '👤';
 
-      const row = document.createElement('div');
+    const name = document.createElement('span');
+    name.textContent = person.person;
 
-      row.className = 'list-record';
+    heading.appendChild(icon);
+    heading.appendChild(name);
 
-      const priceCell = document.createElement('div');
+    const count = document.createElement('span');
+    count.className = 'record-count';
+    count.textContent =
+      person.records.length + ' Records';
 
-      priceCell.className = 'list-cell';
-      priceCell.textContent =
-        '$' + Number(record.price).toLocaleString('en-US');
+    header.appendChild(heading);
+    header.appendChild(count);
 
-      const dateCell = document.createElement('div');
+    section.appendChild(header);
 
-      dateCell.className = 'list-cell';
-      dateCell.textContent =
-        record.time + ' ' + record.date;
-
-      row.appendChild(priceCell);
-      row.appendChild(dateCell);
-
-      personSection.appendChild(row);
-
-    });
+    // Records
 
     if (person.records.length === 0) {
 
       const empty = document.createElement('div');
-
       empty.className = 'empty-list';
       empty.textContent = 'No records available';
 
-      personSection.appendChild(empty);
+      section.appendChild(empty);
+
+    } else {
+
+      const records = document.createElement('div');
+      records.className = 'list-records';
+
+      person.records.forEach(record => {
+
+        const row = document.createElement('div');
+        row.className = 'list-record';
+
+        const price = document.createElement('div');
+        price.className = 'record-price';
+        price.textContent =
+          '$' + Number(record.price).toLocaleString('en-US');
+
+        const date = document.createElement('div');
+        date.className = 'record-date';
+
+        const dateText = document.createElement('span');
+        dateText.textContent = record.date;
+
+        const time = document.createElement('span');
+        time.className = 'record-time';
+        time.textContent = record.time;
+
+        date.appendChild(dateText);
+        date.appendChild(time);
+
+        row.appendChild(price);
+        row.appendChild(date);
+
+        records.appendChild(row);
+
+      });
+
+      section.appendChild(records);
 
     }
 
-    container.appendChild(personSection);
+    container.appendChild(section);
 
   });
 
 }
 
 
-/* =====================================
+/* =================================
    SUBMIT
-===================================== */
+================================= */
 
 function submitRecord() {
 
