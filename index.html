@@ -3,234 +3,249 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Management</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Records</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
-:root{--navy:#002147;--light:#eef3f8}
-body{background:#f4f6f9;font-size:14px;color:#222}
-.navbar{background:var(--navy)}
-.navbar-brand{font-weight:700;color:white}
-.nav-tabs .nav-link{color:var(--navy);font-weight:600}
-.nav-tabs .nav-link.active{background:var(--navy);color:white}
-.card{border:0;border-radius:10px;box-shadow:0 2px 8px #0000000d}
-.btn-primary{background:var(--navy);border-color:var(--navy)}
-.btn-primary:disabled{background:#8795a5;border-color:#8795a5}
-.form-label{font-weight:600;margin-bottom:4px}
-.person-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.person-btn{border:1px solid #ccd5df;background:white;color:var(--navy);padding:10px;border-radius:7px;font-weight:600}
-.person-btn.active{background:var(--navy);color:white}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.keypad button{padding:12px;font-size:18px;font-weight:600}
-.amount{font-size:28px;font-weight:700;color:var(--navy);text-align:right}
-.table th{background:var(--navy);color:white;white-space:nowrap}
-.table td{vertical-align:middle}
-.report-tabs{display:flex;gap:7px;margin-bottom:15px}
-.report-tabs button{border:1px solid var(--navy);color:var(--navy);background:white;padding:7px 18px;border-radius:6px}
+:root{--navy:#002147;--bg:#f3f6fa}
+body{background:var(--bg);font-size:14px;color:#243449}
+header{background:var(--navy);color:#fff;padding:15px;font-size:20px;font-weight:700}
+main{max-width:950px;margin:auto;padding:16px}
+.card{border:0;border-radius:12px;box-shadow:0 2px 12px #001b3810}
+.nav-pills .nav-link{color:var(--navy);font-weight:600}
+.nav-pills .nav-link.active,.btn-primary{background:var(--navy);border-color:var(--navy);color:white}
+.btn-primary:disabled{background:#9ca9b8;border-color:#9ca9b8}
+.form-label{font-size:12px;font-weight:700;color:#52657a;margin-bottom:5px}
+.person-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.person{border:1px solid #d7e0e9;border-radius:8px;background:white;padding:12px 5px;font-weight:600;color:var(--navy)}
+.person.active{background:var(--navy);color:white}
+.price-box{background:#edf3f9;border-radius:10px;padding:15px;text-align:right}
+.price-box strong{font-size:30px;color:var(--navy)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keypad button{height:48px;font-size:20px;font-weight:600}
+.report-tabs{display:flex;gap:8px;margin:15px 0}
+.report-tabs button{flex:1;border:1px solid #ccd8e5;border-radius:7px;padding:10px;background:white;color:var(--navy);font-weight:600}
 .report-tabs button.active{background:var(--navy);color:white}
-@media(max-width:600px){.person-grid{grid-template-columns:repeat(2,1fr)}.table{font-size:12px}.table td,.table th{padding:7px 5px}}
+.custom-row{display:grid;grid-template-columns:4fr 4fr 2fr;gap:8px;align-items:end}
+.custom-row>div{min-width:0}
+.custom-row input{width:100%;min-width:0;font-size:13px;padding:8px 4px}
+.custom-row button{width:100%;font-size:12px;padding:9px 2px;white-space:nowrap}
+.range-box{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.range-box>div{background:#edf3f9;border-radius:8px;padding:10px}
+.range-box small{display:block;color:#66788c;font-weight:700}
+.range-box strong{color:var(--navy)}
+.table thead th{background:var(--navy);color:white}
+.table td,.table th{vertical-align:middle}
+.total-box{display:flex;justify-content:space-between;background:#edf3f9;padding:15px;border-radius:8px;font-weight:700}
+.total-box strong{color:var(--navy);font-size:22px}
+@media(max-width:575px){
+main{padding:10px}
+.card{padding:14px!important}
+.person-grid{grid-template-columns:repeat(2,1fr)}
+.custom-row{gap:5px}
+.custom-row input{font-size:11px;padding:7px 2px}
+.custom-row button{font-size:11px;padding:8px 1px}
+.table{font-size:12px}
+}
 </style>
 </head>
 <body>
-
-<nav class="navbar navbar-dark px-3 py-2">
-<span class="navbar-brand">Management</span>
-</nav>
-
-<div class="container py-3">
-<ul class="nav nav-tabs mb-3" id="mainTabs">
-<li class="nav-item"><button class="nav-link active" onclick="showPage('add',this)">+ Add</button></li>
-<li class="nav-item"><button class="nav-link" onclick="showPage('list',this)">List</button></li>
-<li class="nav-item"><button class="nav-link" onclick="showPage('report',this);setReportMode('today')">Report</button></li>
+<header>Daily Records</header>
+<main>
+<ul class="nav nav-pills nav-fill mb-3">
+<li class="nav-item"><button class="nav-link active w-100" onclick="page('add',this)">+ Add</button></li>
+<li class="nav-item"><button class="nav-link w-100" onclick="page('list',this)">List</button></li>
+<li class="nav-item"><button class="nav-link w-100" onclick="page('report',this)">Report</button></li>
 </ul>
 
-<!-- ADD -->
-<section id="addPage">
-<div class="card p-3">
-<h5 class="mb-3">Add Record</h5>
-<label class="form-label">Select Person</label>
+<section id="add" class="card p-3">
+<label class="form-label">PERSON</label>
 <div class="person-grid mb-3" id="people"></div>
-
-<div class="row g-2">
+<div class="row g-2 mb-3">
 <div class="col-md-6">
-<label class="form-label">Date</label>
-<input type="date" id="addDate" class="form-control">
+<label class="form-label">DATE</label>
+<input id="addDate" type="date" class="form-control">
 </div>
 <div class="col-md-6">
-<label class="form-label">Note</label>
+<label class="form-label">NOTE</label>
 <textarea id="note" class="form-control" rows="1"></textarea>
 </div>
 </div>
-
-<div class="amount my-3" id="amount">$0</div>
+<label class="form-label">PRICE</label>
+<div class="price-box mb-3">
+<small>Current Price</small>
+<div><strong id="priceDisplay">$0</strong></div>
+</div>
 <div class="keypad">
-<button class="btn btn-outline-secondary" onclick="pressNum('1')">1</button>
-<button class="btn btn-outline-secondary" onclick="pressNum('2')">2</button>
-<button class="btn btn-outline-secondary" onclick="pressNum('3')">3</button>
-<button class="btn btn-outline-secondary" onclick="pressNum('4')">4</button>
-<button class="btn btn-outline-secondary" onclick="pressNum('5')">5</button>
-<button class="btn btn-outline-secondary" onclick="pressNum('6')">6</button>
-<button class="btn btn-outline-secondary" onclick="pressNum('7')">7</button>
-<button class="btn btn-outline-secondary" onclick="pressNum('8')">8</button>
-<button class="btn btn-outline-secondary" onclick="pressNum('9')">9</button>
-<button class="btn btn-outline-secondary" onclick="clearAmount()">C</button>
-<button class="btn btn-outline-secondary" onclick="pressNum('0')">0</button>
-<button class="btn btn-outline-secondary" onclick="backAmount()">⌫</button>
+<button class="btn btn-outline-secondary" onclick="digit(1)">1</button>
+<button class="btn btn-outline-secondary" onclick="digit(2)">2</button>
+<button class="btn btn-outline-secondary" onclick="digit(3)">3</button>
+<button class="btn btn-outline-secondary" onclick="digit(4)">4</button>
+<button class="btn btn-outline-secondary" onclick="digit(5)">5</button>
+<button class="btn btn-outline-secondary" onclick="digit(6)">6</button>
+<button class="btn btn-outline-secondary" onclick="digit(7)">7</button>
+<button class="btn btn-outline-secondary" onclick="digit(8)">8</button>
+<button class="btn btn-outline-secondary" onclick="digit(9)">9</button>
+<button class="btn btn-outline-secondary" onclick="clearPrice()">C</button>
+<button class="btn btn-outline-secondary" onclick="digit(0)">0</button>
+<button class="btn btn-outline-secondary" onclick="backPrice()">⌫</button>
 </div>
-<button class="btn btn-primary w-100 mt-3" onclick="submitRecord()">OK</button>
-</div>
+<button class="btn btn-primary w-100 mt-3 py-2" onclick="submitRecord()">✓ &nbsp; OK</button>
 </section>
 
-<!-- LIST -->
-<section id="listPage" class="d-none">
-<div class="card p-3">
-<h5 class="mb-3">Records</h5>
-<div class="table-responsive">
-<table class="table table-bordered table-hover mb-0">
-<thead><tr><th>#</th><th>Name</th><th>Amount</th><th>Date</th><th>Time</th><th></th></tr></thead>
+<section id="list" class="card p-3 d-none">
+<h5>Records List</h5>
+<div class="table-responsive mt-2">
+<table class="table table-bordered">
+<thead><tr><th>#</th><th>Name</th><th>Price</th><th>Date</th><th>Time</th><th>Edit</th></tr></thead>
 <tbody id="listBody"></tbody>
 </table>
 </div>
-<div id="editPanel" class="border rounded p-3 mt-3 d-none">
-<h6>Edit Record</h6>
-<label class="form-label">Name</label>
+<div id="editBox" class="border rounded p-3 d-none">
+<label class="form-label">PERSON</label>
 <input id="editName" class="form-control mb-2" readonly>
-<label class="form-label">Amount</label>
-<input id="editPrice" type="number" class="form-control mb-2">
+<label class="form-label">PRICE</label>
+<input id="editPrice" type="number" min="0" class="form-control mb-2">
 <button class="btn btn-primary w-100" onclick="updateRecord()">Update</button>
-</div>
 </div>
 </section>
 
-<!-- REPORT -->
-<section id="reportPage" class="d-none">
-<div class="card p-3">
-<h5 class="mb-3">Report</h5>
+<section id="report" class="card p-3 d-none">
+<h5 class="mb-1">Payroll Report</h5>
+<p class="text-secondary mb-0">Employee earnings summary</p>
 <div class="report-tabs">
-<button id="tabToday" onclick="setReportMode('today')">Today</button>
-<button id="tabTwoWeeks" onclick="setReportMode('twoweeks')">2 Weeks</button>
-<button id="tabCustom" onclick="setReportMode('custom')">Custom</button>
+<button id="todayTab" onclick="reportModeSet('today')">Today</button>
+<button id="weeksTab" onclick="reportModeSet('weeks')">2 Weeks</button>
+<button id="customTab" onclick="reportModeSet('custom')">Custom</button>
 </div>
 
-<div id="customDates" class="row g-2 align-items-end d-none">
-<div class="col-5">
-<label class="form-label">From Date</label>
+<div id="customForm" class="custom-row d-none mb-3">
+<div>
+<label class="form-label">FROM</label>
 <input type="date" id="fromDate" class="form-control" onchange="validateCustomDates()">
 </div>
-<div class="col-5">
-<label class="form-label">To Date</label>
+<div>
+<label class="form-label">TO</label>
 <input type="date" id="toDate" class="form-control" onchange="validateCustomDates()">
 </div>
-<div class="col-2">
-<button id="customReportBtn" class="btn btn-primary w-100" onclick="renderReport()">Go</button>
+<div>
+<button id="customReportBtn" class="btn btn-primary" onclick="renderReport()">Report</button>
 </div>
 </div>
 
-<div id="reportRange" class="fw-semibold my-3"></div>
+<div class="range-box mb-3">
+<div><small>FROM</small><strong id="rangeFrom">--</strong></div>
+<div><small>TO</small><strong id="rangeTo">--</strong></div>
+</div>
+<label class="form-label">EMPLOYEE EARNINGS</label>
 <div class="table-responsive">
-<table class="table table-bordered mb-0">
-<thead><tr><th>#</th><th>Name</th><th>Total</th></tr></thead>
+<table class="table table-bordered">
 <tbody id="reportBody"></tbody>
 </table>
 </div>
-</div>
+<div class="total-box"><span>Grand Total</span><strong id="grandTotal">$0</strong></div>
 </section>
-</div>
+</main>
 
 <script>
+const $=id=>document.getElementById(id);
 const names=['Amy','Lynn','Cris','Derek','Danny','Lisa'];
-let selected='',price='',listData=[],editing=-1,reportMode='today';
+const localDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today=()=>localDate(new Date());
+const money=n=>'$'+Number(n).toLocaleString('en-US');
+let selected='',price='',editing=-1,mode='today',records=[];
 
-const today=()=>new Date().toISOString().slice(0,10);
-document.getElementById('addDate').value=today();
+$('addDate').value=today();
+$('people').innerHTML=names.map(n=>`<button class="person" onclick="choose('${n}',this)">👤 ${n}</button>`).join('');
 
-function showPage(page,btn){
-['add','list','report'].forEach(p=>document.getElementById(p+'Page').classList.toggle('d-none',p!==page));
-document.querySelectorAll('#mainTabs .nav-link').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-if(page==='list')renderList();
+function page(p,b){
+['add','list','report'].forEach(x=>$(x).classList.toggle('d-none',x!==p));
+document.querySelectorAll('.nav-pills .nav-link').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+if(p==='list')renderList();
+if(p==='report')reportModeSet('today');
 }
-
-document.getElementById('people').innerHTML=names.map(n=>`<button class="person-btn" onclick="selectPerson('${n}',this)">${n}</button>`).join('');
-function selectPerson(n,b){
+function choose(n,b){
 selected=n;
-document.querySelectorAll('.person-btn').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('.person').forEach(x=>x.classList.remove('active'));
 b.classList.add('active');
 }
-function pressNum(n){price=(price+n).replace(/^0+(?=\d)/,'');document.getElementById('amount').textContent='$'+(price||'0')}
-function clearAmount(){price='';document.getElementById('amount').textContent='$0'}
-function backAmount(){price=price.slice(0,-1);document.getElementById('amount').textContent='$'+(price||'0')}
+function showPrice(){$('priceDisplay').textContent=money(price||0)}
+function digit(n){price=(price+n).replace(/^0+(?=\d)/,'');showPrice()}
+function clearPrice(){price='';showPrice()}
+function backPrice(){price=price.slice(0,-1);showPrice()}
 
 function submitRecord(){
-if(!selected||!price||!document.getElementById('addDate').value)return;
-listData.push({name:selected,amount:Number(price),date:document.getElementById('addDate').value,time:new Date().toLocaleTimeString(),note:document.getElementById('note').value});
-selected='';price='';
-document.getElementById('amount').textContent='$0';
-document.getElementById('note').value='';
-document.querySelectorAll('.person-btn').forEach(b=>b.classList.remove('active'));
-alert('Record added');
+if(!selected||!price)return alert('Select person and enter price');
+records.push({name:selected,price:+price,date:$('addDate').value,time:new Date().toLocaleTimeString('en-US'),note:$('note').value});
+price='';selected='';showPrice();$('note').value='';
+document.querySelectorAll('.person').forEach(x=>x.classList.remove('active'));
+alert('Saved');
 }
 
 function renderList(){
-document.getElementById('listBody').innerHTML=listData.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>$${r.amount}</td><td>${r.date}</td><td>${r.time}</td><td><button class="btn btn-sm btn-outline-primary" onclick="editRecord(${i})">Edit</button></td></tr>`).join('');
+$('listBody').innerHTML=records.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>${money(r.price)}</td><td>${r.date}</td><td>${r.time}</td><td><button class="btn btn-sm btn-outline-primary" onclick="edit(${i})">Edit</button></td></tr>`).join('');
 }
-function editRecord(i){
-editing=i;
-document.getElementById('editName').value=listData[i].name;
-document.getElementById('editPrice').value=listData[i].amount;
-document.getElementById('editPanel').classList.remove('d-none');
+function edit(i){
+editing=i;$('editName').value=records[i].name;
+$('editPrice').value=records[i].price;
+$('editBox').classList.remove('d-none');
 }
 function updateRecord(){
 if(editing<0)return;
-listData[editing].amount=Number(document.getElementById('editPrice').value)||0;
-document.getElementById('editPanel').classList.add('d-none');
-editing=-1;
-renderList();
+records[editing].price=Math.max(0,Number($('editPrice').value)||0);
+$('editBox').classList.add('d-none');
+editing=-1;renderList();
 }
 
-function setReportMode(mode){
-reportMode=mode;
-['today','twoweeks','custom'].forEach(m=>document.getElementById('tab'+(m==='today'?'Today':m==='twoweeks'?'TwoWeeks':'Custom')).classList.toggle('active',m===mode));
-document.getElementById('customDates').classList.toggle('d-none',mode!=='custom');
-
-if(mode==='custom'){
-document.getElementById('fromDate').value=today();
-document.getElementById('toDate').value=today();
+function reportModeSet(m){
+mode=m;
+['today','weeks','custom'].forEach(x=>$(x+'Tab').classList.toggle('active',x===m));
+$('customForm').classList.toggle('d-none',m!=='custom');
+if(m==='custom'){
+$('fromDate').value=today();
+$('toDate').value=today();
 validateCustomDates();
 }else renderReport();
 }
 
+/* V13 UPDATE: FROM DATE MUST BE <= TO DATE */
 function validateCustomDates(){
-const from=document.getElementById('fromDate');
-const to=document.getElementById('toDate');
-const btn=document.getElementById('customReportBtn');
+const from=$('fromDate'),to=$('toDate'),btn=$('customReportBtn');
 to.min=from.value||'';
 from.max=to.value||'';
 btn.disabled=!(from.value&&to.value&&from.value<=to.value);
 }
 
-function getTwoWeekPeriod(){
-let d=new Date(),day=d.getDay();
-let monday=new Date(d);
-monday.setDate(d.getDate()-(day===0?6:day-1));
-let from=new Date(monday);
-from.setDate(monday.getDate()-14);
-return [from.toISOString().slice(0,10),monday.toISOString().slice(0,10)];
+function twoWeeks(){
+const end=new Date(),day=end.getDay();
+end.setDate(end.getDate()-(day===0?6:day-1));
+const start=new Date(end);
+start.setDate(end.getDate()-14);
+return [localDate(start),localDate(end)];
 }
 
 function renderReport(){
 let from,to;
-if(reportMode==='today')from=to=today();
-if(reportMode==='twoweeks')[from,to]=getTwoWeekPeriod();
-if(reportMode==='custom'){
-from=document.getElementById('fromDate').value;
-to=document.getElementById('toDate').value;
-if(!from||!to||from>to)return;
+if(mode==='today')from=to=today();
+else if(mode==='weeks')[from,to]=twoWeeks();
+else{
+from=$('fromDate').value;
+to=$('toDate').value;
+if(!from||!to||from>to){
+validateCustomDates();
+return;
 }
-document.getElementById('reportRange').textContent=`From: ${from}   |   To: ${to}`;
-let totals=names.map(n=>({name:n,total:listData.filter(r=>r.name===n&&r.date>=from&&r.date<=to).reduce((s,r)=>s+r.amount,0)}));
-let grand=totals.reduce((s,r)=>s+r.total,0);
-document.getElementById('reportBody').innerHTML=totals.map((r,i)=>`<tr><td>${i+1}</td><td>${r.name}</td><td>$${r.total}</td></tr>`).join('')+`<tr class="fw-bold"><td colspan="2">Grand Total</td><td>$${grand}</td></tr>`;
+}
+$('rangeFrom').textContent=from;
+$('rangeTo').textContent=to;
+let grand=0;
+$('reportBody').innerHTML=names.map(n=>{
+const total=records.filter(r=>r.name===n&&r.date>=from&&r.date<=to).reduce((s,r)=>s+r.price,0);
+grand+=total;
+return `<tr><td>${n}</td><td class="text-end fw-semibold">${money(total)}</td></tr>`;
+}).join('');
+$('grandTotal').textContent=money(grand);
 }
 </script>
 </body>
