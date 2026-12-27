@@ -8,7 +8,7 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
-:root {
+:root{
   --primary:#285A9F;
   --dark:#1E426F;
   --light:#EAF2FF;
@@ -73,18 +73,21 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
 .report-mode button{border:0;border-radius:7px;padding:11px 5px;background:transparent;color:var(--muted);font-weight:600;font-size:14px}
 .report-mode button.active{background:white;color:var(--primary);box-shadow:0 2px 5px #0000000d}
 
-/* CUSTOM: FROM 4 / TO 4 / BUTTON 2 */
-#customDateSection{display:grid;grid-template-columns:4fr 4fr 2fr;gap:10px;align-items:end;margin-bottom:20px}
+/* V16 CUSTOM: 4-4-1-1 */
+#customDateSection{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(48px,1fr) minmax(42px,1fr);gap:10px;align-items:end;margin-bottom:20px}
 #customDateSection .section{min-width:0;margin-bottom:0}
-.custom-date{height:44px;width:100%;background:#F8FAFC;font-size:13px;font-weight:600;padding:6px}
+.custom-date{height:44px;width:100%;min-width:0;background:#F8FAFC;font-size:13px;font-weight:600;padding:6px}
 .custom-report-btn{height:44px;width:100%;border:0;border-radius:9px;background:var(--primary);color:white;font-size:13px;font-weight:700;white-space:nowrap}
 .custom-report-btn:active{background:var(--dark)}
+.custom-reset-btn{height:44px;width:100%;border:1px solid #D9E7FC;border-radius:9px;background:#E8EDF5;color:var(--dark);font-size:13px;font-weight:700;white-space:nowrap;padding:0 4px}
+.custom-reset-btn:active{background:#D9E2EF}
 
 /* REPORT DATE DISPLAY */
 .report-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#F1F5F9;border:1px solid var(--border);border-radius:11px;padding:14px;margin-bottom:22px}
 .report-date-row{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
 .report-date-label{color:var(--muted);font-size:12px;font-weight:600}
 .report-date-value{color:var(--dark);font-weight:700;font-size:14px;white-space:nowrap}
+.report-dates.two-weeks{grid-template-columns:4fr 4fr 2fr;align-items:center}
 
 .report-person-list{display:grid;gap:9px}
 .report-person{background:#F8FAFC;border:1px solid #EDF1F6;border-radius:10px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -121,6 +124,7 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
   #customDateSection{gap:5px}
   .custom-date{font-size:11px;padding:5px 3px}
   .custom-report-btn{font-size:11px;padding:4px}
+  .custom-reset-btn{font-size:11px;padding:4px}
 }
 </style>
 </head>
@@ -132,13 +136,13 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
 <!-- NAVIGATION -->
 <ul class="nav nav-tabs">
   <li class="nav-item flex-fill">
-    <button class="nav-link active" onclick="showPage('add',this)">+ Add</button>
+    <button class="nav-link active" onclick="showPage('add',this);clickAdd()">+ Add</button>
   </li>
   <li class="nav-item flex-fill">
     <button class="nav-link" onclick="showPage('list',this)">List</button>
   </li>
   <li class="nav-item flex-fill">
-    <button class="nav-link" onclick="showPage('report',this)">Report</button>
+    <button class="nav-link" onclick="showPage('report',this);clickReport()">Report</button>
   </li>
 </ul>
 
@@ -146,6 +150,7 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
 <div id="addPage">
   <div class="row g-3 content-row">
     <div class="col-12 col-md-6">
+
       <div class="section">
         <div class="section-title">PERSON</div>
         <div class="row g-2">
@@ -167,6 +172,7 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
         <div class="section-title">NOTE</div>
         <textarea id="note" class="form-control note-input"></textarea>
       </div>
+
     </div>
 
     <div class="col-12 col-md-6 right-column">
@@ -213,7 +219,7 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
     <button id="customModeBtn" onclick="setReportMode('custom')">Custom</button>
   </div>
 
-  <!-- CUSTOM DATE -->
+  <!-- CUSTOM DATE 4-4-1-1 -->
   <div id="customDateSection" style="display:none">
     <div class="section">
       <div class="section-title">FROM</div>
@@ -226,17 +232,22 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
     </div>
 
     <button class="custom-report-btn" onclick="renderReport()">Report</button>
+    <button class="custom-reset-btn" onclick="resetCustomDates()">Reset</button>
   </div>
 
-  <div class="report-dates">
+  <!-- REPORT DATE DISPLAY -->
+  <div class="report-dates" id="reportDates">
     <div class="report-date-row">
       <span class="report-date-label">FROM</span>
       <span class="report-date-value" id="reportFrom">--</span>
     </div>
+
     <div class="report-date-row">
       <span class="report-date-label">TO</span>
       <span class="report-date-value" id="reportTo">--</span>
     </div>
+
+    <button id="twoWeeksReportBtn" class="custom-report-btn" style="display:none" onclick="renderReport()">Report</button>
   </div>
 
   <div class="section-title">EMPLOYEE EARNINGS</div>
@@ -262,15 +273,18 @@ function toISO(date){
   const d=String(date.getDate()).padStart(2,'0');
   return `${y}-${m}-${d}`;
 }
+
 function parseISO(value){
   const [y,m,d]=value.split('-').map(Number);
   return new Date(y,m-1,d);
 }
+
 function formatDate(value){
   return parseISO(value).toLocaleDateString('en-US',{
     month:'short',day:'numeric',year:'numeric'
   });
 }
+
 function addDays(date,days){
   const result=new Date(date);
   result.setDate(result.getDate()+days);
@@ -291,11 +305,13 @@ function getTwoWeekPeriod(referenceDate){
 function randomNumber(min,max){
   return Math.floor(Math.random()*(max-min+1))+min;
 }
+
 function randomTime(){
   const hour=randomNumber(9,19);
   const minute=[0,15,30,45][randomNumber(0,3)];
   return String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');
 }
+
 function generateSampleData(){
   let id=1;
   const period=getTwoWeekPeriod(new Date());
@@ -309,6 +325,7 @@ function generateSampleData(){
     for(let i=0;i<count;i++){
       const days=randomNumber(0,Math.round((end-start)/86400000));
       const date=addDays(start,days);
+
       records.push({
         id:id++,
         price:randomNumber(20,150),
@@ -317,9 +334,11 @@ function generateSampleData(){
         note:''
       });
     }
+
     return {person,records};
   });
 }
+
 const listData=generateSampleData();
 
 /* DEFAULT DATE */
@@ -340,6 +359,7 @@ function showPage(page,button){
 
 /* PRICE */
 let priceValue='';
+
 function pressKey(key){
   if(key==='back'){
     priceValue=priceValue.slice(0,-1);
@@ -347,6 +367,7 @@ function pressKey(key){
     if(priceValue.length>=9)return;
     priceValue=priceValue==='0'?key:priceValue+key;
   }
+
   document.getElementById('price').value=
     priceValue===''?'0':Number(priceValue).toLocaleString('en-US');
 }
@@ -408,6 +429,7 @@ function renderList(){
       const time=document.createElement('span');
       time.className='record-time';
       time.textContent=record.time;
+
       date.append(dateText,time);
 
       const editButton=document.createElement('button');
@@ -445,6 +467,7 @@ function renderList(){
         updateButton.type='button';
         updateButton.className='update-btn';
         updateButton.textContent='Update';
+
         updateButton.onclick=()=>{
           updateRecord();
           editingRecordId=null;
@@ -454,6 +477,7 @@ function renderList(){
         panel.append(nameLabel,nameInput,priceLabel,priceInput,updateButton);
         wrapper.appendChild(panel);
       }
+
       records.appendChild(wrapper);
     });
 
@@ -480,6 +504,12 @@ function setReportMode(mode){
   document.getElementById('customDateSection').style.display=
     mode==='custom'?'grid':'none';
 
+  document.getElementById('reportDates')
+    .classList.toggle('two-weeks',mode==='2weeks');
+
+  document.getElementById('twoWeeksReportBtn').style.display=
+    mode==='2weeks'?'block':'none';
+
   if(mode==='custom'){
     const today=toISO(new Date());
     document.getElementById('customFrom').value=today;
@@ -490,7 +520,7 @@ function setReportMode(mode){
   renderReport();
 }
 
-/* V14: CUSTOM DATE VALIDATION */
+/* CUSTOM DATE VALIDATION */
 function syncCustomDates(){
   const from=document.getElementById('customFrom');
   const to=document.getElementById('customTo');
@@ -500,6 +530,14 @@ function syncCustomDates(){
   }
 
   to.min=from.value;
+}
+
+/* V16: RESET CUSTOM DATE */
+function resetCustomDates(){
+  const today=toISO(new Date());
+  document.getElementById('customFrom').value=today;
+  document.getElementById('customTo').value=today;
+  syncCustomDates();
 }
 
 /* REPORT */
@@ -542,6 +580,7 @@ function renderReport(){
       }
       return sum;
     },0);
+
     return {name:person.person,total};
   });
 
@@ -572,6 +611,7 @@ function renderReportTotals(totals){
 
     const label=document.createElement('span');
     label.textContent=person.name;
+
     name.append(avatar,label);
 
     const amount=document.createElement('div');
@@ -587,12 +627,16 @@ function renderReportTotals(totals){
 }
 
 /* EMPTY FUNCTIONS */
+function clickAdd(){
+}
+
+function clickReport(){
+}
+
 function submitRecord(){
-  // Connect database later
 }
 
 function updateRecord(){
-  // Update function - implement later
 }
 
 /* INITIALIZE */
