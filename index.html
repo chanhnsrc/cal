@@ -8,323 +8,589 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
-:root{--navy:#102b4e;--blue:#1769aa}
-body{background:#f2f4f7;font-family:Arial,sans-serif;color:#222}
-.app{max-width:900px;margin:20px auto;padding:15px}
-.nav-tabs .nav-link{color:var(--navy);font-weight:600}
-.nav-tabs .nav-link.active{background:var(--navy);color:white}
-.card-box{background:white;border-radius:12px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px #0000000c}
-.person-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.person-card{border:1px solid #ddd;border-radius:9px;padding:12px;text-align:center;cursor:pointer;font-weight:600}
-.person-card.active{background:#e8f1fb;border:2px solid var(--blue);color:var(--blue)}
-.avatar{width:35px;height:35px;border-radius:50%;background:#dce7f3;color:var(--navy);display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-weight:bold}
-.form-control{text-align:center}
-#priceDisplay{font-size:28px;font-weight:700;color:var(--navy);height:55px}
+:root {
+  --primary:#285A9F;
+  --dark:#1E426F;
+  --light:#EAF2FF;
+  --bg:#F4F6FA;
+  --border:#E2E8F0;
+  --muted:#718096;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
+.app{max-width:1050px;margin:12px auto;padding:0 14px}
+.main-card{background:white;border-radius:16px;padding:20px 22px;box-shadow:0 4px 20px #1e32500d}
+
+.nav-tabs{display:flex;gap:5px;background:#F1F4F8;border:0;padding:4px;border-radius:10px;margin-bottom:24px}
+.nav-tabs .nav-link{width:100%;border:0;border-radius:7px;padding:10px 5px;color:var(--muted);background:transparent;font-weight:600}
+.nav-tabs .nav-link.active{background:whitesmoke;color:var(--dark);box-shadow:0 2px 5px #0000000d}
+
+.section{margin-bottom:20px}
+.section-title{font-size:13px;font-weight:700;letter-spacing:.5px;margin-bottom:9px}
+.form-control{border-color:var(--border);border-radius:9px}
+.form-control:focus{border-color:#91B3E2;box-shadow:0 0 0 3px #285A9F18}
+
+/* ADD */
+.person-option{display:block;cursor:pointer}
+.person-option input{display:none}
+.person-box{height:58px;border:1px solid var(--border);border-radius:10px;background:#F8FAFC;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:#526176}
+.person-box .avatar{font-size:18px}
+.person-option input:checked+.person-box{border:2px solid var(--primary);background:var(--light);color:var(--primary)}
+.date-input{height:46px;width:100%;text-align:center;text-align-last:center;font-size:15px;font-weight:600;background:#F8FAFC}
+.note-input{height:85px;resize:none;background:#F8FAFC}
+.price-display{background:var(--light);border:1px solid #D9E7FC;border-radius:12px;padding:15px;margin-bottom:12px}
+.price-display small{color:#6682A8;font-size:12px}
+.price-display input{width:100%;border:0;outline:0;background:transparent;color:var(--dark);font-size:32px;font-weight:700}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.keypad button{height:55px;font-size:22px;font-weight:600}
-.keypad .delete{font-size:25px}
-.btn-main{background:var(--blue);color:white;font-weight:600}
-.btn-main:hover{background:var(--navy);color:white}
-.record{border-bottom:1px solid #eee;padding:12px 0}
-.record:last-child{border:0}
-.edit-panel{background:#f5f7fa;padding:12px;border-radius:8px;margin-top:8px}
-.mode-buttons{display:flex;gap:8px;margin-bottom:15px}
-.mode-buttons button{flex:1}
-.date-summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.custom-grid{display:grid;grid-template-columns:4fr 4fr 2fr;gap:8px;align-items:end}
-.date-label{font-size:12px;font-weight:600;margin-bottom:5px}
-.total-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
-.grand-total{font-size:19px;font-weight:700;color:var(--navy)}
-.error-text{font-size:12px;font-weight:600;margin-top:8px;margin-bottom:15px}
-@media(max-width:480px){
- .app{padding:10px;margin:5px auto}
- .card-box{padding:13px}
- .person-grid{gap:6px}
- .person-card{padding:9px 3px;font-size:13px}
- .custom-grid{gap:5px}
- .custom-grid .form-control{font-size:12px;padding:6px 2px}
- .custom-grid .btn{font-size:12px;padding:7px 3px}
- .date-label{font-size:11px}
+.key-btn{height:50px;border:1px solid #EDF1F6;border-radius:9px;background:#F1F5F9;color:#263449;font-size:19px;font-weight:600}
+.key-btn.empty{pointer-events:none}
+.key-btn.delete{background:#E8EDF5;color:var(--dark);font-size:24px}
+.submit-btn{width:100%;height:49px;border:0;border-radius:10px;background:var(--primary);color:white;font-size:16px;font-weight:700}
+
+/* LIST */
+.list-person{margin-bottom:22px}
+.list-person-header{background:#E8EDF5;border:1px solid #DFE6F0;border-radius:11px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.person-heading{display:flex;align-items:center;gap:11px;font-size:19px;font-weight:700;color:var(--dark)}
+.person-heading .avatar{font-size:25px}
+.record-count{background:white;color:var(--primary);border:1px solid #DCE5F2;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.list-records{padding:8px 0 0 18px;display:grid;gap:9px}
+.list-record{background:white;border:1px solid var(--border);border-radius:10px;padding:11px 14px;display:flex;align-items:center;gap:12px;min-width:0}
+.record-number{min-width:26px;height:26px;border-radius:7px;background:#F1F4F8;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.record-price{font-size:20px;font-weight:700;color:var(--primary);white-space:nowrap}
+.record-date{display:flex;align-items:center;gap:12px;background:var(--light);border-radius:9px;padding:9px 12px;color:var(--muted);font-size:13px;white-space:nowrap;margin-left:auto}
+.record-time{color:var(--dark);font-size:12px;font-weight:700}
+.edit-btn{background:var(--light);color:var(--primary);border:1px solid #D9E7FC;border-radius:8px;padding:9px 13px;font-size:13px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.edit-panel{background:#F5F8FD;border:1px solid #D9E7FC;border-radius:11px;padding:16px;margin-top:9px}
+.edit-panel label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.edit-panel input{height:44px;margin-bottom:13px}
+.edit-name{background:#E8EDF5!important}
+.update-btn{background:var(--primary);color:white;border:0;border-radius:8px;height:43px;padding:0 26px;font-weight:600}
+
+/* REPORT */
+.report-title{font-size:23px;font-weight:700;color:var(--dark)}
+.report-subtitle{font-size:13px;color:var(--muted);margin-bottom:20px}
+.report-mode{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px;background:#F1F4F8;border-radius:10px;margin-bottom:18px}
+.report-mode button{border:0;border-radius:7px;padding:11px 5px;background:transparent;color:var(--muted);font-weight:600;font-size:14px}
+.report-mode button.active{background:white;color:var(--primary);box-shadow:0 2px 5px #0000000d}
+
+/* CUSTOM: FROM 4 / TO 4 / BUTTON 2 */
+#customDateSection{display:grid;grid-template-columns:4fr 4fr 2fr;gap:10px;align-items:end;margin-bottom:20px}
+#customDateSection .section{min-width:0;margin-bottom:0}
+.custom-date{height:44px;width:100%;background:#F8FAFC;font-size:13px;font-weight:600;padding:6px}
+.custom-report-btn{height:44px;width:100%;border:0;border-radius:9px;background:var(--primary);color:white;font-size:13px;font-weight:700;white-space:nowrap}
+.custom-report-btn:active{background:var(--dark)}
+
+/* REPORT DATE DISPLAY */
+.report-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#F1F5F9;border:1px solid var(--border);border-radius:11px;padding:14px;margin-bottom:22px}
+.report-date-row{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.report-date-label{color:var(--muted);font-size:12px;font-weight:600}
+.report-date-value{color:var(--dark);font-weight:700;font-size:14px;white-space:nowrap}
+
+.report-person-list{display:grid;gap:9px}
+.report-person{background:#F8FAFC;border:1px solid #EDF1F6;border-radius:10px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.report-person-name{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.report-person-name span:first-child{font-size:21px}
+.report-amount{color:var(--primary);font-size:20px;font-weight:700;white-space:nowrap}
+.grand-total{margin-top:18px;padding:17px;background:var(--light);border:1px solid #D9E7FC;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grand-total-label{color:var(--dark);font-weight:700}
+.grand-total-value{color:var(--dark);font-size:26px;font-weight:800;white-space:nowrap}
+
+/* TABLET */
+@media(min-width:768px){
+  .main-card{padding:22px 24px}
+  .content-row{--bs-gutter-x:30px}
+  .right-column{border-left:1px solid #EDF1F6;padding-left:28px}
+}
+
+/* MOBILE */
+@media(max-width:767px){
+  .app{margin:8px auto;padding:0 8px}
+  .main-card{padding:14px}
+  .nav-tabs{margin-bottom:18px}
+  .list-record{padding:10px 7px;gap:6px}
+  .record-number{min-width:22px;height:22px;font-size:10px}
+  .record-price{font-size:16px}
+  .record-date{font-size:11px;gap:5px;padding:8px 6px}
+  .record-time{font-size:11px}
+  .edit-btn{padding:8px 6px;font-size:11px}
+  .list-records{padding-left:10px}
+  .report-person{padding:12px}
+  .report-amount{font-size:18px}
+  .grand-total-value{font-size:23px}
+  .report-date-value{font-size:12px}
+  #customDateSection{gap:5px}
+  .custom-date{font-size:11px;padding:5px 3px}
+  .custom-report-btn{font-size:11px;padding:4px}
 }
 </style>
 </head>
 
 <body>
 <div class="app">
-<h4 class="text-center fw-bold mb-3" style="color:var(--navy)">DAILY RECORDS</h4>
+<div class="main-card">
 
-<ul class="nav nav-tabs mb-3">
-<li class="nav-item"><button class="nav-link active" onclick="showPage('add',this)">+ Add</button></li>
-<li class="nav-item"><button class="nav-link" onclick="showPage('list',this)">List</button></li>
-<li class="nav-item"><button class="nav-link" onclick="showPage('report',this)">Report</button></li>
+<!-- NAVIGATION -->
+<ul class="nav nav-tabs">
+  <li class="nav-item flex-fill">
+    <button class="nav-link active" onclick="showPage('add',this)">+ Add</button>
+  </li>
+  <li class="nav-item flex-fill">
+    <button class="nav-link" onclick="showPage('list',this)">List</button>
+  </li>
+  <li class="nav-item flex-fill">
+    <button class="nav-link" onclick="showPage('report',this)">Report</button>
+  </li>
 </ul>
 
 <!-- ADD -->
 <div id="addPage">
-<div class="card-box">
-<h6 class="fw-bold mb-3">Select Person</h6>
-<div class="person-grid" id="personGrid"></div>
-</div>
+  <div class="row g-3 content-row">
+    <div class="col-12 col-md-6">
+      <div class="section">
+        <div class="section-title">PERSON</div>
+        <div class="row g-2">
+          <div class="col-4"><label class="person-option"><input type="radio" name="person" value="Amy" checked><div class="person-box"><span class="avatar">👤</span>Amy</div></label></div>
+          <div class="col-4"><label class="person-option"><input type="radio" name="person" value="Lynn"><div class="person-box"><span class="avatar">👤</span>Lynn</div></label></div>
+          <div class="col-4"><label class="person-option"><input type="radio" name="person" value="Cris"><div class="person-box"><span class="avatar">👤</span>Cris</div></label></div>
+          <div class="col-4"><label class="person-option"><input type="radio" name="person" value="Derek"><div class="person-box"><span class="avatar">👤</span>Derek</div></label></div>
+          <div class="col-4"><label class="person-option"><input type="radio" name="person" value="Danny"><div class="person-box"><span class="avatar">👤</span>Danny</div></label></div>
+          <div class="col-4"><label class="person-option"><input type="radio" name="person" value="Lisa"><div class="person-box"><span class="avatar">👤</span>Lisa</div></label></div>
+        </div>
+      </div>
 
-<div class="card-box">
-<label class="fw-bold mb-2">Date</label>
-<input type="date" id="addDate" class="form-control mb-3">
+      <div class="section">
+        <div class="section-title">DATE</div>
+        <input type="date" id="recordDate" class="form-control date-input">
+      </div>
 
-<label class="fw-bold mb-2">Price</label>
-<div id="priceDisplay" class="form-control mb-3">$0</div>
-<div class="keypad">
-<button class="btn btn-outline-secondary" onclick="pressKey('1')">1</button>
-<button class="btn btn-outline-secondary" onclick="pressKey('2')">2</button>
-<button class="btn btn-outline-secondary" onclick="pressKey('3')">3</button>
-<button class="btn btn-outline-secondary" onclick="pressKey('4')">4</button>
-<button class="btn btn-outline-secondary" onclick="pressKey('5')">5</button>
-<button class="btn btn-outline-secondary" onclick="pressKey('6')">6</button>
-<button class="btn btn-outline-secondary" onclick="pressKey('7')">7</button>
-<button class="btn btn-outline-secondary" onclick="pressKey('8')">8</button>
-<button class="btn btn-outline-secondary" onclick="pressKey('9')">9</button>
-<button class="btn btn-outline-secondary" onclick="pressKey('0')">0</button>
-<button class="btn btn-outline-danger delete" onclick="pressKey('del')">⌫</button>
-</div>
+      <div class="section mb-0">
+        <div class="section-title">NOTE</div>
+        <textarea id="note" class="form-control note-input" placeholder="Enter your note..."></textarea>
+      </div>
+    </div>
 
-<label class="fw-bold mt-3 mb-2">Note</label>
-<textarea id="addNote" class="form-control" rows="2" placeholder="Note..."></textarea>
-<button class="btn btn-main w-100 mt-3" onclick="submitRecord()">OK</button>
-</div>
+    <div class="col-12 col-md-6 right-column">
+      <div class="section-title">PRICE</div>
+      <div class="price-display">
+        <small>Current Price</small>
+        <input type="text" id="price" value="0" readonly>
+      </div>
+      <div class="keypad">
+        <button class="key-btn" onclick="pressKey('1')">1</button>
+        <button class="key-btn" onclick="pressKey('2')">2</button>
+        <button class="key-btn" onclick="pressKey('3')">3</button>
+        <button class="key-btn" onclick="pressKey('4')">4</button>
+        <button class="key-btn" onclick="pressKey('5')">5</button>
+        <button class="key-btn" onclick="pressKey('6')">6</button>
+        <button class="key-btn" onclick="pressKey('7')">7</button>
+        <button class="key-btn" onclick="pressKey('8')">8</button>
+        <button class="key-btn" onclick="pressKey('9')">9</button>
+        <button class="key-btn empty" disabled></button>
+        <button class="key-btn" onclick="pressKey('0')">0</button>
+        <button class="key-btn delete" onclick="pressKey('back')">⌫</button>
+      </div>
+    </div>
+  </div>
+  <div class="mt-4">
+    <button class="submit-btn" onclick="submitRecord()">✓ &nbsp; OK</button>
+  </div>
 </div>
 
 <!-- LIST -->
 <div id="listPage" style="display:none">
-<div class="card-box">
-<h6 class="fw-bold mb-3">Records</h6>
-<div id="listContent"></div>
-</div>
+  <div id="listContainer"></div>
 </div>
 
 <!-- REPORT -->
 <div id="reportPage" style="display:none">
-<div class="card-box">
-<div class="mode-buttons">
-<button id="todayModeBtn" class="btn btn-main" onclick="setReportMode('today')">Today</button>
-<button id="twoWeeksModeBtn" class="btn btn-outline-primary" onclick="setReportMode('2weeks')">2 Weeks</button>
-<button id="customModeBtn" class="btn btn-outline-primary" onclick="setReportMode('custom')">Custom</button>
+  <div class="report-title">Payroll Report</div>
+  <div class="report-subtitle">Employee earnings summary</div>
+
+  <div class="report-mode">
+    <button id="todayModeBtn" class="active" onclick="setReportMode('today')">Today</button>
+    <button id="twoWeeksModeBtn" onclick="setReportMode('2weeks')">2 Weeks</button>
+    <button id="customModeBtn" onclick="setReportMode('custom')">Custom</button>
+  </div>
+
+  <!-- CUSTOM FROM / TO / REPORT BUTTON -->
+  <div id="customDateSection" style="display:none">
+    <div class="section">
+      <div class="section-title">FROM</div>
+      <input type="date" id="customFrom" class="form-control custom-date">
+    </div>
+
+    <div class="section">
+      <div class="section-title">TO</div>
+      <input type="date" id="customTo" class="form-control custom-date">
+    </div>
+
+    <div class="section">
+      <div class="section-title">&nbsp;</div>
+      <button type="button" class="custom-report-btn" onclick="renderReport()">
+        Report
+      </button>
+    </div>
+  </div>
+
+  <!-- PERIOD -->
+  <div class="report-dates">
+    <div class="report-date-row">
+      <span class="report-date-label">FROM</span>
+      <span class="report-date-value" id="reportFrom">--</span>
+    </div>
+    <div class="report-date-row">
+      <span class="report-date-label">TO</span>
+      <span class="report-date-value" id="reportTo">--</span>
+    </div>
+  </div>
+
+  <div class="section-title">EMPLOYEE EARNINGS</div>
+  <div class="report-person-list" id="reportList"></div>
+
+  <div class="grand-total">
+    <div class="grand-total-label">Grand Total</div>
+    <div class="grand-total-value" id="grandTotal">$0</div>
+  </div>
 </div>
 
-<div id="customDateSection" style="display:none">
-<div class="custom-grid">
-<div>
-<div class="date-label">From</div>
-<input type="date" id="customFrom" class="form-control">
-</div>
-<div>
-<div class="date-label">To</div>
-<input type="date" id="customTo" class="form-control">
-</div>
-<div>
-<div class="date-label">&nbsp;</div>
-<button class="btn btn-main w-100" onclick="renderReport()">Report</button>
-</div>
-</div>
-</div>
-
-<div id="dateError" class="text-danger error-text" style="display:none"></div>
-
-<div class="date-summary mt-3 mb-3">
-<div><small class="text-muted">From</small><div id="reportFrom" class="fw-bold"></div></div>
-<div><small class="text-muted">To</small><div id="reportTo" class="fw-bold"></div></div>
-</div>
-
-<hr>
-<div id="reportTotals"></div>
-</div>
 </div>
 </div>
 
 <script>
+/* PEOPLE */
 const people=['Amy','Lynn','Cris','Derek','Danny','Lisa'];
-let selectedPerson='Amy';
+
+/* DATE HELPERS */
+function toISO(date){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,'0');
+  const d=String(date.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+function parseISO(value){
+  const [y,m,d]=value.split('-').map(Number);
+  return new Date(y,m-1,d);
+}
+function formatDate(value){
+  return parseISO(value).toLocaleDateString('en-US',{
+    month:'short',day:'numeric',year:'numeric'
+  });
+}
+function addDays(date,days){
+  const result=new Date(date);
+  result.setDate(result.getDate()+days);
+  return result;
+}
+
+/* TWO WEEKS */
+function getTwoWeekPeriod(referenceDate){
+  const date=new Date(referenceDate);
+  date.setHours(0,0,0,0);
+  const daysSinceMonday=(date.getDay()+6)%7;
+  const toDate=addDays(date,-daysSinceMonday);
+  const fromDate=addDays(toDate,-14);
+  return {from:toISO(fromDate),to:toISO(toDate)};
+}
+
+/* SAMPLE DATA */
+function randomNumber(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+function randomTime(){
+  const hour=randomNumber(9,19);
+  const minute=[0,15,30,45][randomNumber(0,3)];
+  return String(hour).padStart(2,'0')+':'+String(minute).padStart(2,'0');
+}
+function generateSampleData(){
+  let id=1;
+  const period=getTwoWeekPeriod(new Date());
+  const start=parseISO(period.from);
+  const end=parseISO(period.to);
+
+  return people.map(person=>{
+    const records=[];
+    const count=randomNumber(2,5);
+
+    for(let i=0;i<count;i++){
+      const days=randomNumber(0,Math.round((end-start)/86400000));
+      const date=addDays(start,days);
+      records.push({
+        id:id++,
+        price:randomNumber(20,150),
+        date:toISO(date),
+        time:randomTime(),
+        note:''
+      });
+    }
+    return {person,records};
+  });
+}
+const listData=generateSampleData();
+
+/* DEFAULT DATE */
+document.getElementById('recordDate').value=toISO(new Date());
+
+/* NAVIGATION */
+function showPage(page,button){
+  document.getElementById('addPage').style.display=page==='add'?'block':'none';
+  document.getElementById('listPage').style.display=page==='list'?'block':'none';
+  document.getElementById('reportPage').style.display=page==='report'?'block':'none';
+
+  document.querySelectorAll('.nav-link').forEach(btn=>btn.classList.remove('active'));
+  button.classList.add('active');
+
+  if(page==='list')renderList();
+  if(page==='report')setReportMode('today');
+}
+
+/* PRICE */
 let priceValue='';
+function pressKey(key){
+  if(key==='back'){
+    priceValue=priceValue.slice(0,-1);
+  }else{
+    if(priceValue.length>=9)return;
+    priceValue=priceValue==='0'?key:priceValue+key;
+  }
+  document.getElementById('price').value=
+    priceValue===''?'0':Number(priceValue).toLocaleString('en-US');
+}
+
+/* LIST */
+let editingRecordId=null;
+
+function renderList(){
+  const container=document.getElementById('listContainer');
+  container.innerHTML='';
+
+  listData.forEach(person=>{
+    const section=document.createElement('div');
+    section.className='list-person';
+
+    const header=document.createElement('div');
+    header.className='list-person-header';
+
+    const heading=document.createElement('div');
+    heading.className='person-heading';
+
+    const avatar=document.createElement('span');
+    avatar.className='avatar';
+    avatar.textContent='👤';
+
+    const name=document.createElement('span');
+    name.textContent=person.person;
+    heading.append(avatar,name);
+
+    const count=document.createElement('span');
+    count.className='record-count';
+    count.textContent=person.records.length+' Records';
+
+    header.append(heading,count);
+    section.appendChild(header);
+
+    const records=document.createElement('div');
+    records.className='list-records';
+
+    person.records.forEach((record,index)=>{
+      const wrapper=document.createElement('div');
+      const row=document.createElement('div');
+      row.className='list-record';
+
+      const number=document.createElement('div');
+      number.className='record-number';
+      number.textContent=index+1;
+
+      const price=document.createElement('div');
+      price.className='record-price';
+      price.textContent='$'+Number(record.price).toLocaleString('en-US');
+
+      const date=document.createElement('div');
+      date.className='record-date';
+
+      const dateText=document.createElement('span');
+      dateText.textContent=formatDate(record.date);
+
+      const time=document.createElement('span');
+      time.className='record-time';
+      time.textContent=record.time;
+      date.append(dateText,time);
+
+      const editButton=document.createElement('button');
+      editButton.className='edit-btn';
+      editButton.type='button';
+      editButton.textContent='✎ Edit';
+      editButton.onclick=()=>editRecord(record.id);
+
+      row.append(number,price,date,editButton);
+      wrapper.appendChild(row);
+
+      if(editingRecordId===record.id){
+        const panel=document.createElement('div');
+        panel.className='edit-panel';
+
+        const nameLabel=document.createElement('label');
+        nameLabel.textContent='Tên';
+
+        const nameInput=document.createElement('input');
+        nameInput.className='form-control edit-name';
+        nameInput.value=person.person;
+        nameInput.readOnly=true;
+
+        const priceLabel=document.createElement('label');
+        priceLabel.textContent='Sửa số tiền';
+
+        const priceInput=document.createElement('input');
+        priceInput.type='number';
+        priceInput.min='0';
+        priceInput.step='1';
+        priceInput.className='form-control';
+        priceInput.value=record.price;
+
+        const updateButton=document.createElement('button');
+        updateButton.type='button';
+        updateButton.className='update-btn';
+        updateButton.textContent='Update';
+        updateButton.onclick=()=>{
+          updateRecord();
+          editingRecordId=null;
+          renderList();
+        };
+
+        panel.append(nameLabel,nameInput,priceLabel,priceInput,updateButton);
+        wrapper.appendChild(panel);
+      }
+      records.appendChild(wrapper);
+    });
+
+    section.appendChild(records);
+    container.appendChild(section);
+  });
+}
+
+function editRecord(id){
+  editingRecordId=editingRecordId===id?null:id;
+  renderList();
+}
+function updateRecord(){
+  // Update function - implement later
+}
+
+/* REPORT MODE */
 let reportMode='today';
 
-function todayISO(){
- return toISO(new Date());
-}
-function toISO(date){
- const y=date.getFullYear();
- const m=String(date.getMonth()+1).padStart(2,'0');
- const d=String(date.getDate()).padStart(2,'0');
- return `${y}-${m}-${d}`;
-}
-function formatDate(date){
- if(!date)return '';
- const [y,m,d]=date.split('-');
- return `${m}/${d}/${y}`;
+function setReportMode(mode){
+  reportMode=mode;
+
+  document.getElementById('todayModeBtn').classList.toggle('active',mode==='today');
+  document.getElementById('twoWeeksModeBtn').classList.toggle('active',mode==='2weeks');
+  document.getElementById('customModeBtn').classList.toggle('active',mode==='custom');
+
+  document.getElementById('customDateSection').style.display=
+    mode==='custom'?'grid':'none';
+
+  if(mode==='custom'){
+    const today=toISO(new Date());
+    document.getElementById('customFrom').value=today;
+    document.getElementById('customTo').value=today;
+  }
+
+  renderReport();
 }
 
-document.getElementById('addDate').value=todayISO();
+/* REPORT */
+function renderReport(){
+  let from,to;
 
-function createPeople(){
- document.getElementById('personGrid').innerHTML=people.map(p=>`
- <div class="person-card ${p===selectedPerson?'active':''}" onclick="selectPerson('${p}')">
- <div class="avatar">${p[0]}</div>${p}
- </div>`).join('');
-}
-function selectPerson(p){
- selectedPerson=p;
- createPeople();
+  if(reportMode==='today'){
+    from=toISO(new Date());
+    to=from;
+  }else if(reportMode==='2weeks'){
+    const period=getTwoWeekPeriod(new Date());
+    from=period.from;
+    to=period.to;
+  }else{
+    from=document.getElementById('customFrom').value;
+    to=document.getElementById('customTo').value;
+  }
+
+  if(!from||!to){
+    document.getElementById('reportFrom').textContent='--';
+    document.getElementById('reportTo').textContent='--';
+    renderReportTotals([]);
+    return;
+  }
+
+  if(from>to){
+    document.getElementById('reportFrom').textContent='Invalid range';
+    document.getElementById('reportTo').textContent='Invalid range';
+    renderReportTotals([]);
+    return;
+  }
+
+  document.getElementById('reportFrom').textContent=formatDate(from);
+  document.getElementById('reportTo').textContent=formatDate(to);
+
+  const totals=listData.map(person=>{
+    const total=person.records.reduce((sum,record)=>{
+      if(record.date>=from&&record.date<=to){
+        return sum+Number(record.price||0);
+      }
+      return sum;
+    },0);
+    return {name:person.person,total};
+  });
+
+  renderReportTotals(totals);
 }
 
-function pressKey(key){
- if(key==='del')priceValue=priceValue.slice(0,-1);
- else priceValue+=key;
- priceValue=priceValue.replace(/^0+(?=\d)/,'');
- document.getElementById('priceDisplay').textContent='$'+(priceValue||'0');
+/* REPORT TOTALS */
+function renderReportTotals(totals){
+  const container=document.getElementById('reportList');
+  container.innerHTML='';
+  let grandTotal=0;
+
+  const reportPeople=totals.length
+    ?totals
+    :people.map(name=>({name,total:0}));
+
+  reportPeople.forEach(person=>{
+    grandTotal+=person.total;
+
+    const row=document.createElement('div');
+    row.className='report-person';
+
+    const name=document.createElement('div');
+    name.className='report-person-name';
+
+    const avatar=document.createElement('span');
+    avatar.textContent='👤';
+
+    const label=document.createElement('span');
+    label.textContent=person.name;
+    name.append(avatar,label);
+
+    const amount=document.createElement('div');
+    amount.className='report-amount';
+    amount.textContent='$'+Number(person.total).toLocaleString('en-US');
+
+    row.append(name,amount);
+    container.appendChild(row);
+  });
+
+  document.getElementById('grandTotal').textContent=
+    '$'+grandTotal.toLocaleString('en-US');
 }
 
+/* EMPTY FUNCTIONS */
 function submitRecord(){
- // Add record function placeholder.
+  // Connect database later
 }
 
 function updateRecord(){
- // Update record function placeholder.
+  // Update function - implement later
 }
 
-let listData=people.map(person=>({
- person,
- records:Array.from({length:Math.floor(Math.random()*4)+2},(_,i)=>{
-  const date=new Date();
-  date.setDate(date.getDate()-Math.floor(Math.random()*20));
-  return {
-   id:person+i,
-   price:Math.floor(Math.random()*150)+20,
-   date:toISO(date),
-   time:'10:30 AM',
-   note:''
-  };
- })
-}));
-
-function renderList(){
- document.getElementById('listContent').innerHTML=listData.map(item=>`
- <div class="record">
- <div class="d-flex align-items-center gap-2 mb-2">
- <div class="avatar mb-0">${item.person[0]}</div>
- <strong>${item.person}</strong>
- <span class="badge bg-secondary">${item.records.length}</span>
- </div>
- ${item.records.map((r,i)=>`
- <div class="d-flex justify-content-between align-items-center py-2">
- <div>
- <small class="text-muted">#${i+1} · ${formatDate(r.date)} · ${r.time}</small>
- <div class="fw-bold">$${r.price}</div>
- </div>
- <button class="btn btn-sm btn-outline-primary" onclick="openEdit('${item.person}','${r.id}')">Edit</button>
- </div>
- <div id="edit-${r.id}"></div>
- `).join('')}
- </div>`).join('');
-}
-
-function openEdit(person,id){
- const item=listData.find(x=>x.person===person);
- const record=item.records.find(x=>x.id==id);
- document.getElementById('edit-'+id).innerHTML=`
- <div class="edit-panel">
- <div class="fw-bold mb-2">${person}</div>
- <input type="number" class="form-control mb-2" id="price-${id}" value="${record.price}">
- <button class="btn btn-main btn-sm w-100" onclick="updateRecord()">Update</button>
- </div>`;
-}
-
-function showPage(page,button){
- ['add','list','report'].forEach(p=>{
-  document.getElementById(p+'Page').style.display=p===page?'block':'none';
- });
- document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
- if(button)button.classList.add('active');
- if(page==='list')renderList();
- if(page==='report')setReportMode('today');
-}
-
-function getTwoWeekPeriod(date){
- const d=new Date(date);
- const daysSinceMonday=(d.getDay()+6)%7;
- const monday=new Date(d);
- monday.setDate(d.getDate()-daysSinceMonday);
- const from=new Date(monday);
- from.setDate(monday.getDate()-14);
- return {from:toISO(from),to:toISO(monday)};
-}
-
-function setReportMode(mode){
- reportMode=mode;
- document.getElementById('todayModeBtn').className=mode==='today'?'btn btn-main':'btn btn-outline-primary';
- document.getElementById('twoWeeksModeBtn').className=mode==='2weeks'?'btn btn-main':'btn btn-outline-primary';
- document.getElementById('customModeBtn').className=mode==='custom'?'btn btn-main':'btn btn-outline-primary';
-
- const custom=document.getElementById('customDateSection');
- custom.style.display=mode==='custom'?'block':'none';
-
- if(mode==='custom'){
-  const today=todayISO();
-  if(!document.getElementById('customFrom').value)document.getElementById('customFrom').value=today;
-  if(!document.getElementById('customTo').value)document.getElementById('customTo').value=today;
- }
- renderReport();
-}
-
-function renderReport(){
- let from,to;
-
- if(reportMode==='today'){
-  from=todayISO();
-  to=from;
- }else if(reportMode==='2weeks'){
-  const period=getTwoWeekPeriod(new Date());
-  from=period.from;
-  to=period.to;
- }else{
-  from=document.getElementById('customFrom').value;
-  to=document.getElementById('customTo').value;
- }
-
- const error=document.getElementById('dateError');
- if(!from||!to){
-  error.textContent='Please select both dates.';
-  error.style.display='block';
-  return;
- }
- if(from>to){
-  error.textContent='From must be earlier than or equal to To.';
-  error.style.display='block';
-  return;
- }
-
- error.style.display='none';
- document.getElementById('reportFrom').textContent=formatDate(from);
- document.getElementById('reportTo').textContent=formatDate(to);
-
- renderReportTotals(from,to);
-}
-
-function renderReportTotals(from,to){
- let grandTotal=0;
- let html='';
-
- people.forEach(person=>{
-  const item=listData.find(x=>x.person===person);
-  const total=item.records
-   .filter(r=>r.date>=from&&r.date<=to)
-   .reduce((sum,r)=>sum+Number(r.price),0);
-  grandTotal+=total;
-  html+=`<div class="total-row"><span>${person}</span><strong>$${total}</strong></div>`;
- });
-
- html+=`<div class="total-row grand-total"><span>Grand Total</span><span>$${grandTotal}</span></div>`;
- document.getElementById('reportTotals').innerHTML=html;
-}
-
-createPeople();
-renderList();
+/* INITIALIZE */
 setReportMode('today');
 </script>
 </body>
