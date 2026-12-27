@@ -644,6 +644,22 @@ function updateRecord(){
 
 /* INITIALIZE */
 setReportMode('today');
+
+  /* REMEMBER SELECTED PERSON */
+const personInputs = document.querySelectorAll('input[name="person"]');
+const savedPerson = localStorage.getItem('selectedPerson');
+
+personInputs.forEach(input => {
+  if (input.value === savedPerson) {
+    input.checked = true;
+  }
+
+  input.addEventListener('change', () => {
+    if (input.checked) {
+      localStorage.setItem('selectedPerson', input.value);
+    }
+  });
+});
 </script>
 </body>
 </html>
