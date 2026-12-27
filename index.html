@@ -71,7 +71,7 @@ body {
   box-shadow: 0 2px 5px rgba(0,0,0,.06);
 }
 
-/* ADD FORM */
+/* ADD */
 
 .section {
   margin-bottom: 22px;
@@ -120,8 +120,6 @@ body {
   color: var(--primary);
 }
 
-/* DATE */
-
 .date-input {
   height: 46px;
   width: 100%;
@@ -129,16 +127,13 @@ body {
   text-align-last: center;
   font-size: 15px;
   font-weight: 600;
-  color: var(--text);
-  background-color: var(--soft);
+  background: var(--soft);
   cursor: pointer;
 }
 
 .date-input::-webkit-datetime-edit {
   text-align: center;
 }
-
-/* NOTE */
 
 .note-input {
   height: 85px;
@@ -198,7 +193,6 @@ body {
 }
 
 .key-btn.empty {
-  background: #F1F5F9;
   pointer-events: none;
 }
 
@@ -254,8 +248,6 @@ body {
   gap: 10px;
 }
 
-/* Avatar same style as Add */
-
 .person-heading {
   display: flex;
   align-items: center;
@@ -287,10 +279,6 @@ body {
   gap: 9px;
 }
 
-.record-wrapper {
-  min-width: 0;
-}
-
 /* RECORD ROW */
 
 .list-record {
@@ -300,10 +288,27 @@ body {
   padding: 11px 14px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   min-width: 0;
 }
+
+/* STT */
+
+.record-number {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #F1F4F8;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* PRICE */
 
 .record-price {
   font-size: 20px;
@@ -312,16 +317,15 @@ body {
   white-space: nowrap;
 }
 
+/* DATE AND TIME */
+
 .record-date {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 12px;
-
   background: var(--primary-light);
   border-radius: 9px;
   padding: 9px 12px;
-
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
@@ -332,14 +336,13 @@ body {
 .record-time {
   background: transparent;
   color: var(--primary-dark);
-
   padding: 0;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
 }
 
-/* EDIT BUTTON */
+/* EDIT */
 
 .edit-btn {
   background: var(--primary-light);
@@ -365,18 +368,6 @@ body {
   border-radius: 11px;
   padding: 16px;
   margin-top: 9px;
-  animation: popupIn .18s ease;
-}
-
-@keyframes popupIn {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .edit-panel label {
@@ -470,22 +461,28 @@ body {
     gap: 6px;
   }
 
+  .record-number {
+    min-width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+
   .record-price {
     font-size: 16px;
   }
 
   .record-date {
     font-size: 11px;
-    gap: 4px;
+    gap: 5px;
+    padding: 8px 6px;
   }
 
   .record-time {
-    padding: 6px;
     font-size: 11px;
   }
 
   .edit-btn {
-    padding: 8px;
+    padding: 8px 6px;
     font-size: 11px;
   }
 
@@ -495,12 +492,17 @@ body {
 }
 
 @media (max-width: 380px) {
+  .list-record {
+    gap: 4px;
+  }
+
   .record-date {
     gap: 3px;
+    padding: 7px 4px;
   }
 
   .edit-btn {
-    padding: 7px 6px;
+    padding: 7px 5px;
   }
 }
 </style>
@@ -514,7 +516,6 @@ body {
 <!-- NAVIGATION -->
 
 <ul class="nav nav-tabs">
-
   <li class="nav-item flex-fill">
     <button class="nav-link active"
       onclick="showPage('add',this)">
@@ -528,7 +529,6 @@ body {
       List
     </button>
   </li>
-
 </ul>
 
 
@@ -540,8 +540,6 @@ body {
 
     <div class="col-12 col-md-6">
 
-      <!-- PERSON -->
-
       <div class="section">
         <div class="section-title">PERSON</div>
 
@@ -551,8 +549,7 @@ body {
             <label class="person-option">
               <input type="radio" name="person" value="Amy" checked>
               <div class="person-box">
-                <span class="avatar">👤</span>
-                Amy
+                <span class="avatar">👤</span>Amy
               </div>
             </label>
           </div>
@@ -561,8 +558,7 @@ body {
             <label class="person-option">
               <input type="radio" name="person" value="Lynn">
               <div class="person-box">
-                <span class="avatar">👤</span>
-                Lynn
+                <span class="avatar">👤</span>Lynn
               </div>
             </label>
           </div>
@@ -571,8 +567,7 @@ body {
             <label class="person-option">
               <input type="radio" name="person" value="Cris">
               <div class="person-box">
-                <span class="avatar">👤</span>
-                Cris
+                <span class="avatar">👤</span>Cris
               </div>
             </label>
           </div>
@@ -581,8 +576,7 @@ body {
             <label class="person-option">
               <input type="radio" name="person" value="Derek">
               <div class="person-box">
-                <span class="avatar">👤</span>
-                Derek
+                <span class="avatar">👤</span>Derek
               </div>
             </label>
           </div>
@@ -591,8 +585,7 @@ body {
             <label class="person-option">
               <input type="radio" name="person" value="Danny">
               <div class="person-box">
-                <span class="avatar">👤</span>
-                Danny
+                <span class="avatar">👤</span>Danny
               </div>
             </label>
           </div>
@@ -601,8 +594,7 @@ body {
             <label class="person-option">
               <input type="radio" name="person" value="Lisa">
               <div class="person-box">
-                <span class="avatar">👤</span>
-                Lisa
+                <span class="avatar">👤</span>Lisa
               </div>
             </label>
           </div>
@@ -610,18 +602,13 @@ body {
         </div>
       </div>
 
-      <!-- DATE -->
-
       <div class="section">
         <div class="section-title">DATE</div>
 
-        <input type="date"
-          id="recordDate"
+        <input type="date" id="recordDate"
           class="form-control date-input"
           onclick="this.showPicker?.()">
       </div>
-
-      <!-- NOTE -->
 
       <div class="section mb-0">
         <div class="section-title">NOTE</div>
@@ -633,8 +620,6 @@ body {
 
     </div>
 
-    <!-- PRICE -->
-
     <div class="col-12 col-md-6 right-column">
 
       <div class="section-title">PRICE</div>
@@ -645,7 +630,6 @@ body {
       </div>
 
       <div class="keypad">
-
         <button class="key-btn" onclick="pressKey('1')">1</button>
         <button class="key-btn" onclick="pressKey('2')">2</button>
         <button class="key-btn" onclick="pressKey('3')">3</button>
@@ -661,7 +645,6 @@ body {
         <button class="key-btn empty" type="button" disabled></button>
         <button class="key-btn" onclick="pressKey('0')">0</button>
         <button class="key-btn delete" onclick="pressKey('back')">⌫</button>
-
       </div>
 
     </div>
@@ -690,60 +673,69 @@ body {
 <script>
 
 /* =================================
-   SAMPLE DATA
+   PEOPLE
 ================================= */
 
-const listData = [
-
-  {
-    person: 'Amy',
-    records: [
-      { id: 1, price: 32, date: 'Dec 26, 2026', time: '15:30' },
-      { id: 2, price: 47, date: 'Dec 26, 2026', time: '17:30' }
-    ]
-  },
-
-  {
-    person: 'Lynn',
-    records: [
-      { id: 3, price: 50, date: 'Dec 26, 2026', time: '15:30' },
-      { id: 4, price: 47, date: 'Dec 26, 2026', time: '17:30' }
-    ]
-  },
-
-  {
-    person: 'Cris',
-    records: [
-      { id: 5, price: 50, date: 'Dec 26, 2026', time: '15:30' },
-      { id: 6, price: 47, date: 'Dec 26, 2026', time: '17:30' }
-    ]
-  },
-
-  {
-    person: 'Derek',
-    records: [
-      { id: 7, price: 50, date: 'Dec 26, 2026', time: '15:30' },
-      { id: 8, price: 47, date: 'Dec 26, 2026', time: '17:30' }
-    ]
-  },
-
-  {
-    person: 'Danny',
-    records: [
-      { id: 9, price: 50, date: 'Dec 26, 2026', time: '15:30' },
-      { id: 10, price: 47, date: 'Dec 26, 2026', time: '17:30' }
-    ]
-  },
-
-  {
-    person: 'Lisa',
-    records: [
-      { id: 11, price: 50, date: 'Dec 26, 2026', time: '15:30' },
-      { id: 12, price: 47, date: 'Dec 26, 2026', time: '17:30' }
-    ]
-  }
-
+const people = [
+  'Amy',
+  'Lynn',
+  'Cris',
+  'Derek',
+  'Danny',
+  'Lisa'
 ];
+
+
+/* =================================
+   RANDOM SAMPLE DATA
+   2-5 records per person
+================================= */
+
+function randomNumber(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function randomTime() {
+
+  const hour = randomNumber(9, 19);
+  const minute = [0, 15, 30, 45][randomNumber(0, 3)];
+
+  return String(hour).padStart(2, '0') + ':' +
+         String(minute).padStart(2, '0');
+
+}
+
+function generateSampleData() {
+
+  let id = 1;
+
+  return people.map(person => {
+
+    const recordCount = randomNumber(2, 5);
+
+    const records = [];
+
+    for (let i = 0; i < recordCount; i++) {
+
+      records.push({
+        id: id++,
+        price: randomNumber(20, 150),
+        date: 'Dec 26, 2026',
+        time: randomTime()
+      });
+
+    }
+
+    return {
+      person,
+      records
+    };
+
+  });
+
+}
+
+const listData = generateSampleData();
 
 
 /* =================================
@@ -754,8 +746,8 @@ const now = new Date();
 
 document.getElementById('recordDate').value =
   now.getFullYear() + '-' +
-  String(now.getMonth() + 1).padStart(2,'0') + '-' +
-  String(now.getDate()).padStart(2,'0');
+  String(now.getMonth() + 1).padStart(2, '0') + '-' +
+  String(now.getDate()).padStart(2, '0');
 
 
 /* =================================
@@ -833,6 +825,7 @@ let editingRecordId = null;
 function renderList() {
 
   const container = document.getElementById('listContainer');
+
   container.innerHTML = '';
 
   listData.forEach(person => {
@@ -840,7 +833,7 @@ function renderList() {
     const section = document.createElement('div');
     section.className = 'list-person';
 
-    // Person header
+    // PERSON HEADER
 
     const header = document.createElement('div');
     header.className = 'list-person-header';
@@ -864,7 +857,7 @@ function renderList() {
     header.append(heading, count);
     section.appendChild(header);
 
-    // Records
+    // RECORDS
 
     const records = document.createElement('div');
     records.className = 'list-records';
@@ -879,20 +872,30 @@ function renderList() {
 
     }
 
-    person.records.forEach(record => {
+    person.records.forEach((record, index) => {
 
       const wrapper = document.createElement('div');
-      wrapper.className = 'record-wrapper';
 
-      // Record row
+      // RECORD ROW
 
       const row = document.createElement('div');
       row.className = 'list-record';
 
+      // STT
+
+      const number = document.createElement('div');
+      number.className = 'record-number';
+      number.textContent = index + 1;
+
+      // PRICE
+
       const price = document.createElement('div');
       price.className = 'record-price';
+
       price.textContent =
         '$' + Number(record.price).toLocaleString('en-US');
+
+      // DATE + TIME
 
       const date = document.createElement('div');
       date.className = 'record-date';
@@ -906,7 +909,7 @@ function renderList() {
 
       date.append(dateText, time);
 
-      // Edit button
+      // EDIT
 
       const editButton = document.createElement('button');
       editButton.type = 'button';
@@ -917,17 +920,15 @@ function renderList() {
         editRecord(record.id);
       };
 
-      row.append(price, date, editButton);
+      row.append(number, price, date, editButton);
       wrapper.appendChild(row);
 
-      // Edit popup
+      // EDIT POPUP
 
       if (editingRecordId === record.id) {
 
         const panel = document.createElement('div');
         panel.className = 'edit-panel';
-
-        // Name
 
         const nameLabel = document.createElement('label');
         nameLabel.textContent = 'Tên';
@@ -937,8 +938,6 @@ function renderList() {
         nameInput.className = 'form-control edit-name';
         nameInput.value = person.person;
         nameInput.readOnly = true;
-
-        // Price
 
         const priceLabel = document.createElement('label');
         priceLabel.textContent = 'Sửa số tiền';
@@ -951,8 +950,6 @@ function renderList() {
         priceInput.className = 'form-control';
         priceInput.value = record.price;
 
-        // Update button
-
         const updateButton = document.createElement('button');
         updateButton.type = 'button';
         updateButton.className = 'update-btn';
@@ -962,7 +959,6 @@ function renderList() {
 
           updateRecord();
 
-          // Close popup
           editingRecordId = null;
 
           renderList();
