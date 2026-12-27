@@ -11,13 +11,10 @@
 <style>
 :root {
   --primary: #285A9F;
-  --primary-dark: #1E426F;
-  --primary-light: #EAF2FF;
-  --background: #F4F6FA;
-  --surface: #FFFFFF;
-  --soft: #F8FAFC;
+  --dark: #1E426F;
+  --light: #EAF2FF;
+  --bg: #F4F6FA;
   --border: #E2E8F0;
-  --text: #263449;
   --muted: #718096;
 }
 
@@ -25,8 +22,8 @@
 
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--text);
+  background: var(--bg);
+  color: #263449;
   font-family: Arial, sans-serif;
 }
 
@@ -37,7 +34,7 @@ body {
 }
 
 .main-card {
-  background: var(--surface);
+  background: white;
   border-radius: 16px;
   padding: 20px 22px;
   box-shadow: 0 4px 20px rgba(30,50,80,.05);
@@ -52,6 +49,7 @@ body {
   padding: 4px;
   border-radius: 10px;
   margin-bottom: 24px;
+  gap: 5px;
 }
 
 .nav-tabs .nav-link {
@@ -62,27 +60,21 @@ body {
   color: var(--muted);
   background: transparent;
   font-weight: 600;
-  font-size: 14px;
 }
 
 .nav-tabs .nav-link.active {
   background: whitesmoke;
-  color: var(--primary-dark);
-  box-shadow: 0 2px 5px rgba(0,0,0,.06);
+  color: var(--dark);
+  box-shadow: 0 2px 5px #0000000d;
 }
 
-/* COMMON */
-
-.section {
-  margin-bottom: 22px;
-}
+.section { margin-bottom: 20px; }
 
 .section-title {
   font-size: 13px;
   font-weight: 700;
-  color: var(--text);
   letter-spacing: .5px;
-  margin-bottom: 10px;
+  margin-bottom: 9px;
 }
 
 .form-control {
@@ -92,25 +84,23 @@ body {
 
 .form-control:focus {
   border-color: #91B3E2;
-  box-shadow: 0 0 0 3px rgba(40,90,159,.09);
+  box-shadow: 0 0 0 3px #285A9F18;
 }
 
-/* ADD - PERSON */
+/* ADD PERSON */
 
 .person-option {
   display: block;
   cursor: pointer;
 }
 
-.person-option input {
-  display: none;
-}
+.person-option input { display: none; }
 
 .person-box {
   height: 58px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--soft);
+  background: #F8FAFC;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -121,18 +111,15 @@ body {
   color: #526176;
 }
 
-.person-box .avatar {
-  font-size: 18px;
-  line-height: 20px;
-}
+.person-box .avatar { font-size: 18px; }
 
 .person-option input:checked + .person-box {
   border: 2px solid var(--primary);
-  background: var(--primary-light);
+  background: var(--light);
   color: var(--primary);
 }
 
-/* ADD - DATE */
+/* DATE AND NOTE */
 
 .date-input {
   height: 46px;
@@ -141,25 +128,19 @@ body {
   text-align-last: center;
   font-size: 15px;
   font-weight: 600;
-  background: var(--soft);
-  cursor: pointer;
-}
-
-.date-input::-webkit-datetime-edit {
-  text-align: center;
+  background: #F8FAFC;
 }
 
 .note-input {
   height: 85px;
   resize: none;
-  background: var(--soft);
-  font-size: 14px;
+  background: #F8FAFC;
 }
 
-/* ADD - PRICE */
+/* PRICE */
 
 .price-display {
-  background: var(--primary-light);
+  background: var(--light);
   border: 1px solid #D9E7FC;
   border-radius: 12px;
   padding: 15px;
@@ -176,10 +157,9 @@ body {
   border: none;
   outline: none;
   background: transparent;
-  color: var(--primary-dark);
+  color: var(--dark);
   font-size: 32px;
   font-weight: 700;
-  padding: 0;
 }
 
 /* KEYPAD */
@@ -191,28 +171,20 @@ body {
 }
 
 .key-btn {
-  width: 100%;
   height: 50px;
   border: 1px solid #EDF1F6;
   border-radius: 9px;
   background: #F1F5F9;
-  color: var(--text);
+  color: #263449;
   font-size: 19px;
   font-weight: 600;
-  touch-action: manipulation;
 }
 
-.key-btn:active {
-  background: #DCE9FA;
-}
-
-.key-btn.empty {
-  pointer-events: none;
-}
+.key-btn.empty { pointer-events: none; }
 
 .key-btn.delete {
   background: #E8EDF5;
-  color: var(--primary-dark);
+  color: var(--dark);
   font-size: 24px;
 }
 
@@ -231,9 +203,7 @@ body {
    LIST
 ================================= */
 
-.list-person {
-  margin-bottom: 22px;
-}
+.list-person { margin-bottom: 22px; }
 
 .list-person-header {
   background: #E8EDF5;
@@ -252,13 +222,10 @@ body {
   gap: 11px;
   font-size: 19px;
   font-weight: 700;
-  color: var(--primary-dark);
+  color: var(--dark);
 }
 
-.person-heading .avatar {
-  font-size: 25px;
-  line-height: 1;
-}
+.person-heading .avatar { font-size: 25px; }
 
 .record-count {
   background: white;
@@ -313,26 +280,23 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--primary-light);
+  background: var(--light);
   border-radius: 9px;
   padding: 9px 12px;
   color: var(--muted);
   font-size: 13px;
-  font-weight: 500;
   white-space: nowrap;
   margin-left: auto;
 }
 
 .record-time {
-  background: transparent;
-  color: var(--primary-dark);
-  padding: 0;
+  color: var(--dark);
   font-size: 12px;
   font-weight: 700;
 }
 
 .edit-btn {
-  background: var(--primary-light);
+  background: var(--light);
   color: var(--primary);
   border: 1px solid #D9E7FC;
   border-radius: 8px;
@@ -363,9 +327,7 @@ body {
   margin-bottom: 13px;
 }
 
-.edit-name {
-  background: #E8EDF5 !important;
-}
+.edit-name { background: #E8EDF5 !important; }
 
 .update-btn {
   background: var(--primary);
@@ -384,15 +346,16 @@ body {
 .report-title {
   font-size: 23px;
   font-weight: 700;
-  color: var(--primary-dark);
-  margin-bottom: 4px;
+  color: var(--dark);
 }
 
 .report-subtitle {
   font-size: 13px;
   color: var(--muted);
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 }
+
+/* CUSTOM / 2 WEEKS */
 
 .report-mode {
   display: grid;
@@ -411,45 +374,69 @@ body {
   background: transparent;
   color: var(--muted);
   font-weight: 600;
-  font-size: 14px;
 }
 
 .report-mode button.active {
   background: white;
   color: var(--primary);
-  box-shadow: 0 2px 5px rgba(0,0,0,.06);
+  box-shadow: 0 2px 5px #0000000d;
 }
 
+/* CUSTOM FROM / TO - SAME ROW */
+
+#customDateSection {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#customDateSection .section {
+  min-width: 0;
+  margin-bottom: 18px;
+}
+
+.custom-date {
+  height: 46px;
+  width: 100%;
+  background: #F8FAFC;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* REPORT FROM / TO - SAME ROW */
+
 .report-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   background: #F1F5F9;
   border: 1px solid var(--border);
   border-radius: 11px;
-  padding: 15px;
+  padding: 14px;
   margin-bottom: 22px;
 }
 
+.report-date-divider { display: none; }
+
 .report-date-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
 }
 
 .report-date-label {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .report-date-value {
-  color: var(--primary-dark);
+  color: var(--dark);
   font-weight: 700;
-  font-size: 15px;
-}
-
-.report-date-divider {
-  height: 1px;
-  background: #DCE3EC;
-  margin: 12px 0;
+  font-size: 14px;
+  white-space: nowrap;
 }
 
 .report-person-list {
@@ -458,7 +445,7 @@ body {
 }
 
 .report-person {
-  background: var(--soft);
+  background: #F8FAFC;
   border: 1px solid #EDF1F6;
   border-radius: 10px;
   padding: 13px 15px;
@@ -476,9 +463,7 @@ body {
   font-size: 15px;
 }
 
-.report-person-name span:first-child {
-  font-size: 21px;
-}
+.report-person-name span:first-child { font-size: 21px; }
 
 .report-amount {
   color: var(--primary);
@@ -490,7 +475,7 @@ body {
 .grand-total {
   margin-top: 18px;
   padding: 17px;
-  background: var(--primary-light);
+  background: var(--light);
   border: 1px solid #D9E7FC;
   border-radius: 12px;
   display: flex;
@@ -500,34 +485,23 @@ body {
 }
 
 .grand-total-label {
-  color: var(--primary-dark);
+  color: var(--dark);
   font-weight: 700;
-  font-size: 15px;
 }
 
 .grand-total-value {
-  color: var(--primary-dark);
+  color: var(--dark);
   font-size: 26px;
   font-weight: 800;
   white-space: nowrap;
 }
 
-.custom-date {
-  background: var(--soft);
-  height: 44px;
-  font-weight: 600;
-}
-
 /* TABLET */
 
 @media (min-width: 768px) {
-  .main-card {
-    padding: 22px 24px;
-  }
+  .main-card { padding: 22px 24px; }
 
-  .content-row {
-    --bs-gutter-x: 30px;
-  }
+  .content-row { --bs-gutter-x: 30px; }
 
   .right-column {
     border-left: 1px solid #EDF1F6;
@@ -543,25 +517,9 @@ body {
     padding: 0 8px;
   }
 
-  .main-card {
-    padding: 14px;
-  }
+  .main-card { padding: 14px; }
 
-  .nav-tabs {
-    margin-bottom: 18px;
-  }
-
-  .section {
-    margin-bottom: 17px;
-  }
-
-  .key-btn {
-    height: 49px;
-  }
-
-  .price-display input {
-    font-size: 28px;
-  }
+  .nav-tabs { margin-bottom: 18px; }
 
   .list-record {
     padding: 10px 7px;
@@ -574,9 +532,7 @@ body {
     font-size: 10px;
   }
 
-  .record-price {
-    font-size: 16px;
-  }
+  .record-price { font-size: 16px; }
 
   .record-date {
     font-size: 11px;
@@ -584,45 +540,24 @@ body {
     padding: 8px 6px;
   }
 
-  .record-time {
-    font-size: 11px;
-  }
+  .record-time { font-size: 11px; }
 
   .edit-btn {
     padding: 8px 6px;
     font-size: 11px;
   }
 
-  .list-records {
-    padding-left: 10px;
-  }
+  .list-records { padding-left: 10px; }
 
-  .report-person {
-    padding: 12px;
-  }
+  .report-person { padding: 12px; }
 
-  .report-amount {
-    font-size: 18px;
-  }
+  .report-amount { font-size: 18px; }
 
-  .grand-total-value {
-    font-size: 23px;
-  }
-}
+  .grand-total-value { font-size: 23px; }
 
-@media (max-width: 380px) {
-  .list-record {
-    gap: 4px;
-  }
+  .report-date-value { font-size: 12px; }
 
-  .record-date {
-    gap: 3px;
-    padding: 7px 4px;
-  }
-
-  .edit-btn {
-    padding: 7px 5px;
-  }
+  .custom-date { font-size: 12px; }
 }
 </style>
 </head>
@@ -635,7 +570,6 @@ body {
 <!-- NAVIGATION -->
 
 <ul class="nav nav-tabs">
-
   <li class="nav-item flex-fill">
     <button class="nav-link active"
       onclick="showPage('add',this)">+ Add</button>
@@ -650,13 +584,10 @@ body {
     <button class="nav-link"
       onclick="showPage('report',this)">Report</button>
   </li>
-
 </ul>
 
 
-<!-- =================================
-     ADD PAGE
-================================= -->
+<!-- ADD PAGE -->
 
 <div id="addPage">
 
@@ -766,25 +697,19 @@ body {
 </div>
 
 
-<!-- =================================
-     LIST PAGE
-================================= -->
+<!-- LIST PAGE -->
 
 <div id="listPage" style="display:none">
   <div id="listContainer"></div>
 </div>
 
 
-<!-- =================================
-     REPORT PAGE
-================================= -->
+<!-- REPORT PAGE -->
 
 <div id="reportPage" style="display:none">
 
   <div class="report-title">Payroll Report</div>
   <div class="report-subtitle">Employee earnings summary</div>
-
-  <!-- CUSTOM FIRST, 2 WEEKS SECOND -->
 
   <div class="report-mode">
 
@@ -801,13 +726,12 @@ body {
 
   </div>
 
-  <!-- CUSTOM DATE -->
+  <!-- CUSTOM FROM / TO -->
 
   <div id="customDateSection" style="display:none">
 
     <div class="section">
       <div class="section-title">FROM</div>
-
       <input type="date"
         id="customFrom"
         class="form-control custom-date"
@@ -816,7 +740,6 @@ body {
 
     <div class="section">
       <div class="section-title">TO</div>
-
       <input type="date"
         id="customTo"
         class="form-control custom-date"
@@ -830,37 +753,24 @@ body {
   <div class="report-dates">
 
     <div class="report-date-row">
-      <span class="report-date-label">From</span>
+      <span class="report-date-label">FROM</span>
       <span class="report-date-value" id="reportFrom">--</span>
     </div>
 
-    <div class="report-date-divider"></div>
-
     <div class="report-date-row">
-      <span class="report-date-label">To</span>
+      <span class="report-date-label">TO</span>
       <span class="report-date-value" id="reportTo">--</span>
     </div>
 
   </div>
 
-  <!-- EMPLOYEE TOTALS -->
-
   <div class="section-title">EMPLOYEE EARNINGS</div>
 
   <div class="report-person-list" id="reportList"></div>
 
-  <!-- GRAND TOTAL -->
-
   <div class="grand-total">
-
-    <div class="grand-total-label">
-      Grand Total
-    </div>
-
-    <div class="grand-total-value" id="grandTotal">
-      $0
-    </div>
-
+    <div class="grand-total-label">Grand Total</div>
+    <div class="grand-total-value" id="grandTotal">$0</div>
   </div>
 
 </div>
@@ -876,12 +786,8 @@ body {
 ================================= */
 
 const people = [
-  'Amy',
-  'Lynn',
-  'Cris',
-  'Derek',
-  'Danny',
-  'Lisa'
+  'Amy', 'Lynn', 'Cris',
+  'Derek', 'Danny', 'Lisa'
 ];
 
 
@@ -890,74 +796,45 @@ const people = [
 ================================= */
 
 function toISO(date) {
-
   const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2,'0');
+  const m = String(date.getMonth()+1).padStart(2,'0');
   const d = String(date.getDate()).padStart(2,'0');
-
   return `${y}-${m}-${d}`;
-
 }
 
 function parseISO(value) {
-
   const [y,m,d] = value.split('-').map(Number);
-
-  return new Date(y, m - 1, d);
-
+  return new Date(y,m-1,d);
 }
 
 function formatDate(value) {
-
-  const date = parseISO(value);
-
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric'
+  return parseISO(value).toLocaleDateString('en-US',{
+    month:'short',
+    day:'numeric',
+    year:'numeric'
   });
-
 }
 
-function addDays(date, days) {
-
+function addDays(date,days) {
   const result = new Date(date);
-
-  result.setDate(result.getDate() + days);
-
+  result.setDate(result.getDate()+days);
   return result;
-
 }
 
 
 /* =================================
-   TWO WEEKS PAYROLL PERIOD
-
-   To = Monday of selected week
-   From = To - 14 days
-
-   Example:
-   Dec 21-27 => Dec 7 to Dec 21
-   Dec 20    => Nov 30 to Dec 14
+   TWO WEEKS PERIOD
 ================================= */
 
 function getTwoWeekPeriod(referenceDate) {
 
   const date = new Date(referenceDate);
-
   date.setHours(0,0,0,0);
 
-  const day = date.getDay();
+  const daysSinceMonday = (date.getDay()+6)%7;
 
-  // Find Monday of the current week.
-  // Sunday (0) belongs to the week
-  // whose Monday was 6 days earlier.
-
-  const daysSinceMonday = (day + 6) % 7;
-
-  const toDate = addDays(date, -daysSinceMonday);
-
-  const fromDate = addDays(toDate, -14);
+  const toDate = addDays(date,-daysSinceMonday);
+  const fromDate = addDays(toDate,-14);
 
   return {
     from: toISO(fromDate),
@@ -971,65 +848,51 @@ function getTwoWeekPeriod(referenceDate) {
    RANDOM SAMPLE DATA
 ================================= */
 
-function randomNumber(min, max) {
-
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-
+function randomNumber(min,max) {
+  return Math.floor(Math.random()*(max-min+1))+min;
 }
 
 function randomTime() {
-
   const hour = randomNumber(9,19);
-
   const minute = [0,15,30,45][randomNumber(0,3)];
 
-  return String(hour).padStart(2,'0') + ':' +
+  return String(hour).padStart(2,'0')+':' +
          String(minute).padStart(2,'0');
-
 }
 
 function generateSampleData() {
 
   let id = 1;
 
-  const today = new Date();
-
-  const period = getTwoWeekPeriod(today);
-
-  const startDate = parseISO(period.from);
-  const endDate = parseISO(period.to);
+  const period = getTwoWeekPeriod(new Date());
+  const start = parseISO(period.from);
+  const end = parseISO(period.to);
 
   return people.map(person => {
 
     const count = randomNumber(2,5);
-
     const records = [];
 
-    for (let i = 0; i < count; i++) {
+    for(let i=0;i<count;i++) {
 
-      const randomDays = randomNumber(
+      const days = randomNumber(
         0,
-        Math.round((endDate - startDate) / 86400000)
+        Math.round((end-start)/86400000)
       );
 
-      const recordDate = addDays(startDate, randomDays);
+      const date = addDays(start,days);
 
       records.push({
-
         id: id++,
         price: randomNumber(20,150),
-        date: toISO(recordDate),
+        date: toISO(date),
         time: randomTime(),
         note: ''
-
       });
 
     }
 
-    return {
-      person,
-      records
-    };
+    return { person, records };
 
   });
 
@@ -1050,16 +913,16 @@ document.getElementById('recordDate').value =
    NAVIGATION
 ================================= */
 
-function showPage(page, button) {
+function showPage(page,button) {
 
   document.getElementById('addPage').style.display =
-    page === 'add' ? 'block' : 'none';
+    page==='add'?'block':'none';
 
   document.getElementById('listPage').style.display =
-    page === 'list' ? 'block' : 'none';
+    page==='list'?'block':'none';
 
   document.getElementById('reportPage').style.display =
-    page === 'report' ? 'block' : 'none';
+    page==='report'?'block':'none';
 
   document.querySelectorAll('.nav-link').forEach(btn => {
     btn.classList.remove('active');
@@ -1067,13 +930,8 @@ function showPage(page, button) {
 
   button.classList.add('active');
 
-  if (page === 'list') {
-    renderList();
-  }
-
-  if (page === 'report') {
-    renderReport();
-  }
+  if(page==='list') renderList();
+  if(page==='report') renderReport();
 
 }
 
@@ -1086,26 +944,19 @@ let priceValue = '';
 
 function pressKey(key) {
 
-  if (key === 'back') {
-
-    priceValue = priceValue.slice(0,-1);
-
+  if(key==='back') {
+    priceValue=priceValue.slice(0,-1);
   } else {
 
-    if (priceValue.length >= 9) return;
+    if(priceValue.length>=9) return;
 
-    if (priceValue === '0') {
-      priceValue = key;
-    } else {
-      priceValue += key;
-    }
+    priceValue=priceValue==='0'?key:priceValue+key;
 
   }
 
   document.getElementById('price').value =
-    priceValue === ''
-      ? '0'
-      : Number(priceValue).toLocaleString('en-US');
+    priceValue===''?'0':
+    Number(priceValue).toLocaleString('en-US');
 
 }
 
@@ -1119,7 +970,6 @@ let editingRecordId = null;
 function renderList() {
 
   const container = document.getElementById('listContainer');
-
   container.innerHTML = '';
 
   listData.forEach(person => {
@@ -1144,7 +994,7 @@ function renderList() {
 
     const count = document.createElement('span');
     count.className = 'record-count';
-    count.textContent = person.records.length + ' Records';
+    count.textContent = person.records.length+' Records';
 
     header.append(heading,count);
     section.appendChild(header);
@@ -1161,12 +1011,12 @@ function renderList() {
 
       const number = document.createElement('div');
       number.className = 'record-number';
-      number.textContent = index + 1;
+      number.textContent = index+1;
 
       const price = document.createElement('div');
       price.className = 'record-price';
       price.textContent =
-        '$' + Number(record.price).toLocaleString('en-US');
+        '$'+Number(record.price).toLocaleString('en-US');
 
       const date = document.createElement('div');
       date.className = 'record-date';
@@ -1181,17 +1031,16 @@ function renderList() {
       date.append(dateText,time);
 
       const editButton = document.createElement('button');
-      editButton.type = 'button';
       editButton.className = 'edit-btn';
+      editButton.type = 'button';
       editButton.textContent = '✎ Edit';
 
       editButton.onclick = () => editRecord(record.id);
 
       row.append(number,price,date,editButton);
-
       wrapper.appendChild(row);
 
-      if (editingRecordId === record.id) {
+      if(editingRecordId===record.id) {
 
         const panel = document.createElement('div');
         panel.className = 'edit-panel';
@@ -1220,20 +1069,14 @@ function renderList() {
         updateButton.textContent = 'Update';
 
         updateButton.onclick = () => {
-
           updateRecord();
-
-          editingRecordId = null;
-
+          editingRecordId=null;
           renderList();
-
         };
 
         panel.append(
-          nameLabel,
-          nameInput,
-          priceLabel,
-          priceInput,
+          nameLabel,nameInput,
+          priceLabel,priceInput,
           updateButton
         );
 
@@ -1245,16 +1088,6 @@ function renderList() {
 
     });
 
-    if (person.records.length === 0) {
-
-      const empty = document.createElement('div');
-      empty.textContent = 'No records available';
-      empty.className = 'empty-list';
-
-      records.appendChild(empty);
-
-    }
-
     section.appendChild(records);
     container.appendChild(section);
 
@@ -1265,16 +1098,14 @@ function renderList() {
 function editRecord(id) {
 
   editingRecordId =
-    editingRecordId === id ? null : id;
+    editingRecordId===id?null:id;
 
   renderList();
 
 }
 
 function updateRecord() {
-
   // Update function - implement later
-
 }
 
 
@@ -1286,23 +1117,23 @@ let reportMode = '2weeks';
 
 function setReportMode(mode) {
 
-  reportMode = mode;
+  reportMode=mode;
 
   document.getElementById('customModeBtn')
-    .classList.toggle('active', mode === 'custom');
+    .classList.toggle('active',mode==='custom');
 
   document.getElementById('twoWeeksModeBtn')
-    .classList.toggle('active', mode === '2weeks');
+    .classList.toggle('active',mode==='2weeks');
 
   document.getElementById('customDateSection').style.display =
-    mode === 'custom' ? 'block' : 'none';
+    mode==='custom'?'grid':'none';
 
-  if (mode === 'custom') {
+  if(mode==='custom') {
 
-    const today = toISO(new Date());
+    const today=toISO(new Date());
 
-    document.getElementById('customFrom').value = today;
-    document.getElementById('customTo').value = today;
+    document.getElementById('customFrom').value=today;
+    document.getElementById('customTo').value=today;
 
   }
 
@@ -1312,60 +1143,50 @@ function setReportMode(mode) {
 
 
 /* =================================
-   REPORT
+   REPORT CALCULATION
 ================================= */
 
 function renderReport() {
 
-  let from;
-  let to;
+  let from,to;
 
-  if (reportMode === '2weeks') {
+  if(reportMode==='2weeks') {
 
-    const period = getTwoWeekPeriod(new Date());
+    const period=getTwoWeekPeriod(new Date());
 
-    from = period.from;
-    to = period.to;
+    from=period.from;
+    to=period.to;
 
   } else {
 
-    from = document.getElementById('customFrom').value;
-    to = document.getElementById('customTo').value;
+    from=document.getElementById('customFrom').value;
+    to=document.getElementById('customTo').value;
 
   }
 
-  const fromElement = document.getElementById('reportFrom');
-  const toElement = document.getElementById('reportTo');
-
-  if (!from || !to) {
-
-    fromElement.textContent = '--';
-    toElement.textContent = '--';
-
+  if(!from||!to) {
+    document.getElementById('reportFrom').textContent='--';
+    document.getElementById('reportTo').textContent='--';
     renderReportTotals([]);
     return;
-
   }
 
-  if (from > to) {
-
-    fromElement.textContent = 'Invalid range';
-    toElement.textContent = 'Invalid range';
-
+  if(from>to) {
+    document.getElementById('reportFrom').textContent='Invalid range';
+    document.getElementById('reportTo').textContent='Invalid range';
     renderReportTotals([]);
     return;
-
   }
 
-  fromElement.textContent = formatDate(from);
-  toElement.textContent = formatDate(to);
+  document.getElementById('reportFrom').textContent=formatDate(from);
+  document.getElementById('reportTo').textContent=formatDate(to);
 
-  const totals = listData.map(person => {
+  const totals=listData.map(person => {
 
-    const total = person.records.reduce((sum,record) => {
+    const total=person.records.reduce((sum,record) => {
 
-      if (record.date >= from && record.date <= to) {
-        return sum + Number(record.price || 0);
+      if(record.date>=from && record.date<=to) {
+        return sum+Number(record.price||0);
       }
 
       return sum;
@@ -1373,7 +1194,7 @@ function renderReport() {
     },0);
 
     return {
-      name: person.person,
+      name:person.person,
       total
     };
 
@@ -1385,53 +1206,50 @@ function renderReport() {
 
 
 /* =================================
-   REPORT TOTALS
+   REPORT DISPLAY
 ================================= */
 
 function renderReportTotals(totals) {
 
-  const container = document.getElementById('reportList');
+  const container=document.getElementById('reportList');
+  container.innerHTML='';
 
-  container.innerHTML = '';
+  let grandTotal=0;
 
-  let grandTotal = 0;
+  const reportPeople=totals.length
+    ?totals
+    :people.map(name=>({name,total:0}));
 
-  const reportPeople = totals.length
-    ? totals
-    : people.map(name => ({ name, total: 0 }));
+  reportPeople.forEach(person=> {
 
-  reportPeople.forEach(person => {
+    grandTotal+=person.total;
 
-    grandTotal += person.total;
+    const row=document.createElement('div');
+    row.className='report-person';
 
-    const row = document.createElement('div');
-    row.className = 'report-person';
+    const name=document.createElement('div');
+    name.className='report-person-name';
 
-    const name = document.createElement('div');
-    name.className = 'report-person-name';
+    const avatar=document.createElement('span');
+    avatar.textContent='👤';
 
-    const avatar = document.createElement('span');
-    avatar.textContent = '👤';
-
-    const label = document.createElement('span');
-    label.textContent = person.name;
+    const label=document.createElement('span');
+    label.textContent=person.name;
 
     name.append(avatar,label);
 
-    const amount = document.createElement('div');
-    amount.className = 'report-amount';
-
-    amount.textContent =
-      '$' + Number(person.total).toLocaleString('en-US');
+    const amount=document.createElement('div');
+    amount.className='report-amount';
+    amount.textContent=
+      '$'+Number(person.total).toLocaleString('en-US');
 
     row.append(name,amount);
-
     container.appendChild(row);
 
   });
 
-  document.getElementById('grandTotal').textContent =
-    '$' + grandTotal.toLocaleString('en-US');
+  document.getElementById('grandTotal').textContent=
+    '$'+grandTotal.toLocaleString('en-US');
 
 }
 
@@ -1441,14 +1259,12 @@ function renderReportTotals(totals) {
 ================================= */
 
 function submitRecord() {
-
   // Connect database later
-
 }
 
 
 /* =================================
-   INITIALIZE REPORT
+   INITIALIZE
 ================================= */
 
 setReportMode('2weeks');
