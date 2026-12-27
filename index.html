@@ -73,7 +73,7 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
 .report-mode button{border:0;border-radius:7px;padding:11px 5px;background:transparent;color:var(--muted);font-weight:600;font-size:14px}
 .report-mode button.active{background:white;color:var(--primary);box-shadow:0 2px 5px #0000000d}
 
-/* V16 CUSTOM: 4-4-1-1 */
+/* CUSTOM: 4-4-1-1 */
 #customDateSection{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(48px,1fr) minmax(42px,1fr);gap:10px;align-items:end;margin-bottom:20px}
 #customDateSection .section{min-width:0;margin-bottom:0}
 .custom-date{height:44px;width:100%;min-width:0;background:#F8FAFC;font-size:13px;font-weight:600;padding:6px}
@@ -136,10 +136,10 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
 <!-- NAVIGATION -->
 <ul class="nav nav-tabs">
   <li class="nav-item flex-fill">
-    <button class="nav-link active" onclick="showPage('add',this);clickAdd()">+ Add</button>
+    <button class="nav-link active" onclick="showPage('add',this);clickAdd()">Add</button>
   </li>
   <li class="nav-item flex-fill">
-    <button class="nav-link" onclick="showPage('list',this)">List</button>
+    <button class="nav-link" onclick="showPage('list',this);clickList()">List</button>
   </li>
   <li class="nav-item flex-fill">
     <button class="nav-link" onclick="showPage('report',this);clickReport()">Report</button>
@@ -210,8 +210,8 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
 
 <!-- REPORT -->
 <div id="reportPage" style="display:none">
-  <div class="report-title">Payroll Report</div>
-  <div class="report-subtitle">Employee earnings summary</div>
+  <div class="report-title">Report</div>
+  <div class="report-subtitle">Report</div>
 
   <div class="report-mode">
     <button id="todayModeBtn" class="active" onclick="setReportMode('today')">Today</button>
@@ -250,11 +250,11 @@ body{margin:0;background:var(--bg);color:#263449;font-family:Arial,sans-serif}
     <button id="twoWeeksReportBtn" class="custom-report-btn" style="display:none" onclick="renderReport()">Report</button>
   </div>
 
-  <div class="section-title">EMPLOYEE EARNINGS</div>
+  <div class="section-title">EMPLOYEE</div>
   <div class="report-person-list" id="reportList"></div>
 
   <div class="grand-total">
-    <div class="grand-total-label">Grand Total</div>
+    <div class="grand-total-label">Total</div>
     <div class="grand-total-value" id="grandTotal">$0</div>
   </div>
 </div>
@@ -532,7 +532,7 @@ function syncCustomDates(){
   to.min=from.value;
 }
 
-/* V16: RESET CUSTOM DATE */
+/* RESET CUSTOM DATE */
 function resetCustomDates(){
   const today=toISO(new Date());
   document.getElementById('customFrom').value=today;
@@ -628,6 +628,9 @@ function renderReportTotals(totals){
 
 /* EMPTY FUNCTIONS */
 function clickAdd(){
+}
+
+function clickList(){
 }
 
 function clickReport(){
