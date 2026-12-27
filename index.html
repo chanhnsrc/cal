@@ -21,9 +21,7 @@
   --muted: #718096;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -73,7 +71,7 @@ body {
   box-shadow: 0 2px 5px rgba(0,0,0,.06);
 }
 
-/* SECTIONS */
+/* ADD FORM */
 
 .section {
   margin-bottom: 22px;
@@ -86,8 +84,6 @@ body {
   letter-spacing: .5px;
   margin-bottom: 10px;
 }
-
-/* PERSON */
 
 .person-option {
   display: block;
@@ -103,13 +99,11 @@ body {
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--soft);
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-
   font-size: 12px;
   font-weight: 600;
   color: #526176;
@@ -214,8 +208,6 @@ body {
   font-size: 24px;
 }
 
-/* FORM */
-
 .form-control {
   border-color: var(--border);
   border-radius: 9px;
@@ -256,12 +248,13 @@ body {
   border: 1px solid #DFE6F0;
   border-radius: 11px;
   padding: 13px 15px;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
+
+/* Avatar same style as Add */
 
 .person-heading {
   display: flex;
@@ -272,16 +265,9 @@ body {
   color: var(--primary-dark);
 }
 
-.person-icon {
-  width: 37px;
-  height: 37px;
-  border-radius: 10px;
-  background: var(--primary);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
+.person-heading .avatar {
+  font-size: 25px;
+  line-height: 1;
 }
 
 .record-count {
@@ -301,6 +287,10 @@ body {
   gap: 9px;
 }
 
+.record-wrapper {
+  min-width: 0;
+}
+
 /* RECORD ROW */
 
 .list-record {
@@ -308,7 +298,6 @@ body {
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 11px 14px;
-
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -361,6 +350,60 @@ body {
 
 .edit-btn:hover {
   background: #DCE9FA;
+}
+
+/* EDIT POPUP */
+
+.edit-panel {
+  background: #F5F8FD;
+  border: 1px solid #D9E7FC;
+  border-radius: 11px;
+  padding: 16px;
+  margin-top: 9px;
+  animation: popupIn .18s ease;
+}
+
+@keyframes popupIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.edit-panel label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.edit-panel input {
+  height: 44px;
+  margin-bottom: 13px;
+}
+
+.edit-name {
+  background: #E8EDF5 !important;
+  color: #526176;
+}
+
+.update-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  height: 43px;
+  padding: 0 26px;
+  font-weight: 600;
+}
+
+.update-btn:hover {
+  background: var(--primary-dark);
 }
 
 .empty-list {
@@ -495,7 +538,6 @@ body {
       <!-- PERSON -->
 
       <div class="section">
-
         <div class="section-title">PERSON</div>
 
         <div class="row g-2">
@@ -563,35 +605,28 @@ body {
         </div>
       </div>
 
-
       <!-- DATE -->
 
       <div class="section">
-
         <div class="section-title">DATE</div>
 
         <input type="date"
           id="recordDate"
           class="form-control date-input"
           onclick="this.showPicker?.()">
-
       </div>
-
 
       <!-- NOTE -->
 
       <div class="section mb-0">
-
         <div class="section-title">NOTE</div>
 
         <textarea id="note"
           class="form-control note-input"
           placeholder="Enter your note..."></textarea>
-
       </div>
 
     </div>
-
 
     <!-- PRICE -->
 
@@ -780,13 +815,19 @@ function updatePrice() {
 
 
 /* =================================
+   EDIT STATE
+================================= */
+
+let editingRecordId = null;
+
+
+/* =================================
    RENDER LIST
 ================================= */
 
 function renderList() {
 
   const container = document.getElementById('listContainer');
-
   container.innerHTML = '';
 
   listData.forEach(person => {
@@ -802,14 +843,14 @@ function renderList() {
     const heading = document.createElement('div');
     heading.className = 'person-heading';
 
-    const icon = document.createElement('div');
-    icon.className = 'person-icon';
-    icon.textContent = '👤';
+    const avatar = document.createElement('span');
+    avatar.className = 'avatar';
+    avatar.textContent = '👤';
 
     const name = document.createElement('span');
     name.textContent = person.person;
 
-    heading.append(icon, name);
+    heading.append(avatar, name);
 
     const count = document.createElement('span');
     count.className = 'record-count';
@@ -835,18 +876,18 @@ function renderList() {
 
     person.records.forEach(record => {
 
+      const wrapper = document.createElement('div');
+      wrapper.className = 'record-wrapper';
+
+      // Record row
+
       const row = document.createElement('div');
       row.className = 'list-record';
 
-      // Price
-
       const price = document.createElement('div');
       price.className = 'record-price';
-
       price.textContent =
         '$' + Number(record.price).toLocaleString('en-US');
-
-      // Date and time
 
       const date = document.createElement('div');
       date.className = 'record-date';
@@ -860,20 +901,82 @@ function renderList() {
 
       date.append(dateText, time);
 
-      // Edit
+      // Edit button
 
       const editButton = document.createElement('button');
       editButton.type = 'button';
       editButton.className = 'edit-btn';
       editButton.textContent = '✎ Edit';
 
-      editButton.onclick = () => editRecord(record.id);
-
-      // All in one row
+      editButton.onclick = () => {
+        editRecord(record.id);
+      };
 
       row.append(price, date, editButton);
+      wrapper.appendChild(row);
 
-      records.appendChild(row);
+      // Edit popup
+
+      if (editingRecordId === record.id) {
+
+        const panel = document.createElement('div');
+        panel.className = 'edit-panel';
+
+        // Name
+
+        const nameLabel = document.createElement('label');
+        nameLabel.textContent = 'Tên';
+
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.className = 'form-control edit-name';
+        nameInput.value = person.person;
+        nameInput.readOnly = true;
+
+        // Price
+
+        const priceLabel = document.createElement('label');
+        priceLabel.textContent = 'Sửa số tiền';
+
+        const priceInput = document.createElement('input');
+        priceInput.type = 'number';
+        priceInput.min = '0';
+        priceInput.step = '1';
+        priceInput.inputMode = 'numeric';
+        priceInput.className = 'form-control';
+        priceInput.value = record.price;
+
+        // Update button
+
+        const updateButton = document.createElement('button');
+        updateButton.type = 'button';
+        updateButton.className = 'update-btn';
+        updateButton.textContent = 'Update';
+
+        updateButton.onclick = () => {
+
+          updateRecord();
+
+          // Close popup
+          editingRecordId = null;
+
+          renderList();
+
+        };
+
+        panel.append(
+          nameLabel,
+          nameInput,
+          priceLabel,
+          priceInput,
+          updateButton
+        );
+
+        wrapper.appendChild(panel);
+
+      }
+
+      records.appendChild(wrapper);
 
     });
 
@@ -886,12 +989,26 @@ function renderList() {
 
 
 /* =================================
-   EDIT FUNCTION
+   EDIT
 ================================= */
 
 function editRecord(id) {
 
-  // Edit function - implement later
+  editingRecordId =
+    editingRecordId === id ? null : id;
+
+  renderList();
+
+}
+
+
+/* =================================
+   UPDATE
+================================= */
+
+function updateRecord() {
+
+  // Update function - implement later
 
 }
 
